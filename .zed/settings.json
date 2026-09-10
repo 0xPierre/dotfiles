@@ -1,0 +1,20 @@
+{
+  "languages": {
+    "Nix": {
+      "language_servers": ["nil"]
+    }
+  },
+  "lsp": {
+    "nil": {
+      "binary": {
+        "path": "/home/pierre/.cargo/bin/nil",
+        "arguments": []
+      },
+      "initialization_options": {
+        "formatting": {
+          "command": ["nixpkgs-fmt"]
+        }
+      }
+    }
+  }
+}
