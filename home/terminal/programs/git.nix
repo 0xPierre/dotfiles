@@ -1,12 +1,7 @@
 {
-  config,
   pkgs,
   ...
 }:
-let
-  cfg = config.programs.git;
-  key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOq9Gew1rgfdIyuriJ/Ne0B8FE1s8O/U2ajErVQLUDu9 mihai@io";
-in
 {
   home.packages = [ pkgs.gh ];
 
@@ -25,11 +20,6 @@ in
       "node_modules"
     ];
 
-    signing = {
-      key = "${config.home.homeDirectory}/.ssh/id_ed25519";
-      signByDefault = true;
-      format = "ssh";
-    };
 
     settings = {
 
@@ -97,12 +87,9 @@ in
         };
 
       user = {
-        email = "mihai@fufexan.net";
-        name = "Mihai Fufezan";
+        email = "0xpierre@protonmail.com";
+        name = "Pierre";
       };
-
-      gpg.ssh.allowedSignersFile =
-        config.home.homeDirectory + "/" + config.xdg.configFile."git/allowed_signers".target;
 
       pull.rebase = true;
 
@@ -117,7 +104,4 @@ in
     options.dark = true;
   };
 
-  xdg.configFile."git/allowed_signers".text = ''
-    ${cfg.settings.user.email} namespaces="git" ${key}
-  '';
 }

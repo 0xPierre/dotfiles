@@ -1,12 +1,8 @@
 {
   imports = [
     # editors
-    # ../../editors/helix
-    # ../../editors/jetbrains/idea.nix
+    ../../editors/helix
 
-    # programs
-    ../../programs
-    # ../../programs/games
-    # ../../programs/wayland
+    # terminal emulator
   ];
 }

@@ -1,3 +1,4 @@
+# Values for the options declared in modules/theme.nix.
 {
   theme = {
     wallpaper =

@@ -95,7 +95,7 @@ in
   home.packages = [
     # used by `gio open` and xdp-gtk
     (pkgs.writeShellScriptBin "xdg-terminal-exec" ''
-      foot "$@"
+      ${config.programs.foot.package}/bin/foot "$@"
     '')
     pkgs.xdg-utils
   ];
