@@ -12,10 +12,8 @@
     ../../programs/vicinae
   ];
 
-  # GNOME's terminal (Console/Ptyxis) draws with the system monospace font
-  dconf.settings."org/gnome/desktop/interface" = {
-    monospace-font-name = "JetBrainsMono Nerd Font 11";
-  };
+  # Desktops define in modules/desktop
+  desktop.gnome.enable = true;
 
   home.packages = with pkgs; [
     gnome-calculator

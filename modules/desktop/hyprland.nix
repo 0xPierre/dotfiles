@@ -1,10 +1,17 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  programs.hyprland.enable = true;
+  config = lib.mkIf config.desktop.hyprland.enable {
+    programs.hyprland.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    # Kitty is required by hyprland
-    kitty
-  ];
+    environment.systemPackages = with pkgs; [
+      # Kitty is required by hyprland
+      kitty
+    ];
+  };
 }

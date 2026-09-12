@@ -11,7 +11,7 @@
 {
   imports = [
     ./hardware-rog.nix
-    # ../../modules/desktop
+    ../../modules/desktop
   ];
 
   # * BOOT
@@ -42,8 +42,7 @@
   console.keyMap = "fr";
 
   # * Graphic env
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  # The desktop (GNOME / Hyprland) is chosen in the home profile, see modules/desktop
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "fr";
@@ -94,6 +93,9 @@
     docker-sbx
   ];
   virtualisation.docker.enable = true;
+
+  # * Networking
+  services.tailscale.enabled = true;
 
   # * Nix specific
   nix.settings.experimental-features = [
