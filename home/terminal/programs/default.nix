@@ -8,6 +8,7 @@
     ./nix.nix
     ./skim.nix
     ./yazi
+    ./zellij.nix
     ./xdg.nix
   ];
 }

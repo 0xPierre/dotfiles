@@ -53,12 +53,6 @@
       zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/.zcompcache"
       _comp_options+=(globdots)
 
-      function precmd {
-          if ! builtin zle; then
-              print -n "\e]133;D\e\\"
-          fi
-      }
-
       function preexec {
           print -n "\e]133;C\e\\"
       }
@@ -68,9 +62,6 @@
         export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gnupg/$gnupg_path/S.gpg-agent.ssh"
       ''}
 
-      # zlong_alert
-      export zlong_ignore_cmds="$EDITOR fg journalctl less man ssh y yazi"
-      source $XDG_CONFIG_HOME/zsh/zlong_alert.zsh
     '';
 
     shellAliases = {
