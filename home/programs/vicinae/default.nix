@@ -3,7 +3,7 @@
   # imports = [ inputs.vicinae.homeManagerModules.default ];
 
   programs.vicinae = {
-    enable = true;
+    enable = false;
     systemd.enable = true;
 
     settings = {
