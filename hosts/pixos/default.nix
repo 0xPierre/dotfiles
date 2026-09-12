@@ -94,8 +94,10 @@ in
     vim
     git
     wget
-    pkgs.zed-editor
+    docker-sbx
+    lazygit
   ];
+  virtualisation.docker.enable = true;
 
   /*
   * Nix specific

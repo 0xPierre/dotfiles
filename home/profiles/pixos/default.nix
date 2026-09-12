@@ -1,16 +1,16 @@
 { pkgs, inputs, ... }:
 
 {
-  # imports = [
-  #   ../../programs/editors/helix
-  #   ../../programs/browsers/chromium.nix
-  #   ../../programs/browsers/firefox.nix
-  #   ../../programs/browsers/zen.nix
-  #   ../../programs/editors/helix
-  #   ../../programs/media
-  #   ../../programs/office
-  #   ../../programs/vicinae
-  # ];
+  imports = [
+    ../../programs/browsers/chromium.nix
+    ../../programs/browsers/firefox.nix
+    ../../programs/browsers/zen.nix
+    ../../programs/editors/helix
+    ../../programs/editors/zed
+    ../../programs/media
+    ../../programs/office
+    ../../programs/vicinae
+  ];
 
   home.packages = with pkgs; [
     gnome-calculator
