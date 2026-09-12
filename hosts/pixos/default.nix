@@ -69,6 +69,7 @@
   users.users."pi" = {
     isNormalUser = true;
     description = "Pierre";
+    shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -76,11 +77,12 @@
   };
 
   # * Packages
+  programs.zsh.enable = true;
   programs.firefox.enable = true;
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
-     nerd-fonts.symbols-only
+    nerd-fonts.symbols-only
     noto-fonts
     noto-fonts-color-emoji
   ];

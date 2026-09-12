@@ -22,6 +22,7 @@
     jaq
     ripgrep
     ripdrag
+    wl-clipboard
   ];
 
   programs = {

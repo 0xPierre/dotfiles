@@ -93,4 +93,9 @@
       };
     in
     "${zlong_alert}/zlong_alert.zsh";
+
+  programs.zsh.oh-my-zsh = {
+    enable = true;
+    plugins = [ "git" ];
+  };
 }
