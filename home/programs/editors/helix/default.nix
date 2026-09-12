@@ -14,7 +14,7 @@
     ];
 
     settings = {
-      theme = "onedark";
+      theme = "catppucin-mocha";
       editor = {
         color-modes = true;
         completion-trigger-len = 1;
