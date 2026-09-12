@@ -5,7 +5,7 @@ NixOS configuration, based on the layout of [fufexan/dotfiles](https://github.co
 ```
 flake.nix              inputs + one nixosConfiguration per machine
 hosts/vm/              the test VM: hardware.nix + everything else
-modules/desktop/       shared desktop config, imported by hosts that want it
+modules/desktop/       desktops (gnome/, hyprland), chosen per home profile
 modules/theme.nix      our own option declarations (self.modules.theme)
 home/                  home-manager config
 home/default.nix         base, shared by every profile
@@ -34,6 +34,21 @@ let profiles = import ../../home/profiles; in
 
 `self` and `inputs` reach home-manager modules via `home-manager.extraSpecialArgs`
 (NixOS `specialArgs` do **not** propagate into home-manager on their own).
+
+## Choosing a desktop
+
+A host imports `modules/desktop`; the home profile then picks the desktop:
+
+```nix
+# home/profiles/pixos/default.nix
+desktop.gnome.enable = true;      # or desktop.hyprland.enable, or both
+```
+
+The system side (`services.desktopManager.gnome`, `programs.hyprland`, GDM) is
+enabled as soon as one home-manager user of the host enables that desktop.
+Each desktop keeps its NixOS config in `default.nix` and its per-user
+config in `home.nix` (e.g. `modules/desktop/gnome/home.nix` for dconf settings
+and extensions).
 
 To add a machine: add a `hosts/<name>/`, a `"<user>@<name>"` key in
 `home/profiles/default.nix`, and a `nixosConfigurations.<name>` in `flake.nix`.

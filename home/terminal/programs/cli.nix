@@ -30,6 +30,13 @@
 
     ssh = {
       enable = true;
+      addKeysToAgent = "yes";
+      matchBlocks."github.com" = {
+        user = "git";
+        hostname = "github.com";
+        identityFile = "~/.ssh/id_0xp";
+        identitiesOnly = true;
+      };
       enableDefaultConfig = false;
 
       settings = {

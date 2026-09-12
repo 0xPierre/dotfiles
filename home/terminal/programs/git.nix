@@ -10,6 +10,8 @@
 
   programs.git = {
     enable = true;
+    userName = "0xPierre";
+    userEmail = "0xpierre@protonmail.com";
 
     ignores = [
       "*~"
@@ -19,7 +21,6 @@
       ".worktree"
       "node_modules"
     ];
-
 
     settings = {
 
@@ -85,11 +86,6 @@
           forgor = "commit --amend --no-edit";
           oops = "checkout --";
         };
-
-      user = {
-        email = "0xpierre@protonmail.com";
-        name = "Pierre";
-      };
 
       pull.rebase = true;
 
