@@ -48,7 +48,7 @@
   services.xserver.xkb = {
     layout = "fr";
     variant = "azerty";
-  }
+  };
 
   # * Sound
   services.pulseaudio.enable = false;
