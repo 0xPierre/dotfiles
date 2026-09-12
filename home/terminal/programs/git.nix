@@ -10,9 +10,6 @@
 
   programs.git = {
     enable = true;
-    userName = "0xPierre";
-    userEmail = "0xpierre@protonmail.com";
-
     ignores = [
       "*~"
       "*.swp"
@@ -23,6 +20,10 @@
     ];
 
     settings = {
+      user = {
+        name = "0xPierre";
+        email = "0xpierre@protonmail.com";
+      };
 
       alias =
         let

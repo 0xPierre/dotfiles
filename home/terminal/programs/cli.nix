@@ -30,41 +30,31 @@
 
     ssh = {
       enable = true;
-      addKeysToAgent = "yes";
-      matchBlocks."github.com" = {
-        user = "git";
-        hostname = "github.com";
-        identityFile = "~/.ssh/id_0xp";
-        identitiesOnly = true;
-      };
       enableDefaultConfig = false;
 
       settings = {
-        # default ssh config
+        "github.com" = {
+          User = "git";
+          HostName = "github.com";
+          IdentityFile = "~/.ssh/id_0xp";
+          IdentitiesOnly = true;
+        };
+
         "*" = {
-          addKeysToAgent = "no";
-          certificateFile = [ ];
-          checkHostIP = true;
-          compression = false;
-          controlMaster = "no";
-          controlPath = "~/.ssh/master-%r@%n:%p";
-          controlPersist = "no";
-          dynamicForwards = [ ];
-          extraOptions = { };
-          forwardAgent = false;
-          forwardX11 = false;
-          forwardX11Trusted = false;
-          hashKnownHosts = false;
-          identitiesOnly = false;
-          identityAgent = [ ];
-          identityFile = [ ];
-          localForwards = [ ];
-          remoteForwards = [ ];
-          sendEnv = [ ];
-          serverAliveCountMax = 3;
-          serverAliveInterval = 0;
-          setEnv = { };
-          userKnownHostsFile = "~/.ssh/known_hosts";
+          AddKeysToAgent = "yes";
+          CheckHostIP = true;
+          Compression = false;
+          ControlMaster = "no";
+          ControlPath = "~/.ssh/master-%r@%n:%p";
+          ControlPersist = "no";
+          ForwardAgent = false;
+          ForwardX11 = false;
+          ForwardX11Trusted = false;
+          HashKnownHosts = false;
+          IdentitiesOnly = false;
+          ServerAliveCountMax = 3;
+          ServerAliveInterval = 0;
+          UserKnownHostsFile = "~/.ssh/known_hosts";
         };
       };
     };
