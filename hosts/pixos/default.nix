@@ -95,7 +95,7 @@
   virtualisation.docker.enable = true;
 
   # * Networking
-  services.tailscale.enabled = true;
+  services.tailscale.enable = true;
 
   # * Nix specific
   nix.settings.experimental-features = [
