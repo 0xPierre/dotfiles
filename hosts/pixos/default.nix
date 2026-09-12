@@ -80,8 +80,7 @@
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
-    # icon glyphs only, so any other monospace font falls back to them
-    nerd-fonts.symbols-only
+     nerd-fonts.symbols-only
     noto-fonts
     noto-fonts-color-emoji
   ];
