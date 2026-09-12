@@ -6,6 +6,7 @@ NixOS configuration, based on the layout of [fufexan/dotfiles](https://github.co
 flake.nix              inputs + one nixosConfiguration per machine
 hosts/vm/              the test VM: hardware.nix + everything else
 modules/desktop/       desktops (gnome/, hyprland), chosen per home profile
+modules/hardware/      hardware support (NVIDIA PRIME, ASUS ROG), imported by hosts
 modules/theme.nix      our own option declarations (self.modules.theme)
 home/                  home-manager config
 home/default.nix         base, shared by every profile

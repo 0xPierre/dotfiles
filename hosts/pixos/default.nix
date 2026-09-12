@@ -1,18 +1,22 @@
 {
-  # self,
-  # inputs,
   pkgs,
   ...
 }:
 
-# let
-#   # profiles = import ../../home/profiles;
-# in
 {
   imports = [
     ./hardware-rog.nix
     ../../modules/desktop
+    ../../modules/hardware/nvidia.nix
+    ../../modules/hardware/asus-rog.nix
   ];
+
+  # * GPU
+  hardware.nvidia.prime = {
+    sync.enable = true;
+    amdgpuBusId = "PCI:9@0:0:0";
+    nvidiaBusId = "PCI:1@0:0:0";
+  };
 
   # * BOOT
   boot.loader.systemd-boot.enable = true;
@@ -42,12 +46,6 @@
   console.keyMap = "fr";
 
   # * Graphic env
-  # The desktop (GNOME / Hyprland) is chosen in the home profile, see modules/desktop
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "fr";
-    variant = "azerty";
-  };
 
   # * Sound
   services.pulseaudio.enable = false;
@@ -57,11 +55,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # Use the WirePlumber session manager
-    #wireplumber.enable = true;
   };
 
   # * Home & Users
