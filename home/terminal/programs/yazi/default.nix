@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ./theme/icons.nix
+    # ./theme/icons.nix
   ];
 
   # general file info

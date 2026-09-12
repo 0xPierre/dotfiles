@@ -6,7 +6,7 @@
     helix.url = "github:helix-editor/helix";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -26,7 +26,7 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      # homeImports = import "${self}/home/profiles";
+      homeImports = import "${self}/home/profiles";
     in
     {
       # modules.theme = ./modules/theme.nix;
@@ -44,8 +44,10 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
-            # TODO replace ryan with your own username
-            home-manager.users.pi = import ./home/profiles/pixos;
+            home-manager.extraSpecialArgs = {
+              inherit self inputs;
+            };
+            home-manager.users.pi.imports = homeImports."pi@pixos";
           }
         ];
       };

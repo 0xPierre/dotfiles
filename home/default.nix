@@ -14,6 +14,6 @@
   home = {
     username = "pi";
     homeDirectory = "/home/pi";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 }

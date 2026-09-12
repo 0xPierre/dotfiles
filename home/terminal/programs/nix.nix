@@ -9,7 +9,6 @@
     deadnix
     nixfmt
     statix
-    self.packages.${pkgs.stdenv.hostPlatform.system}.repl
   ];
 
   programs.direnv = {
