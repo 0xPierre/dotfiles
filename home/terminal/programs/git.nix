@@ -11,6 +11,9 @@
   programs.git = {
     enable = true;
 
+    userName = "0xP";
+    userEmail = "0xpierre@protonmail.com";
+
     ignores = [
       "*~"
       "*.swp"

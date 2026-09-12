@@ -1,6 +1,6 @@
 {
-  "pi@pix" = [
+  "pi@pixos" = [
     ../.
-    ./pix
+    ./pixos
   ];
 }

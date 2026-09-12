@@ -1,11 +1,12 @@
 {
-  description = "PixOS";
+  description = "Pix's Fleet";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    helix.url = "github:helix-editor/helix";
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -25,20 +26,27 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      # homeImports = import "${self}/home/profiles";
     in
     {
-      modules.theme = ./modules/theme.nix;
+      # modules.theme = ./modules/theme.nix;
 
-      packages.${system}.repl = pkgs.writeShellScriptBin "repl" ''
-        exec ${pkgs.nix}/bin/nix repl "''${1:-.}"
-      '';
 
-      nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
+
+      nixosConfigurations.pixos = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit self inputs; };
         modules = [
-          ./hosts/vm
+          ./hosts/pixos
           home-manager.nixosModules.home-manager
+          {
+
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+
+            # TODO replace ryan with your own username
+            home-manager.users.pi = import ./home/profiles/pixos;
+          }
         ];
       };
     };
