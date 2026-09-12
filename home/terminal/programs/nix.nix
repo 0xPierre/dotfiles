@@ -1,6 +1,5 @@
 {
   pkgs,
-  self,
   ...
 }:
 # nix tooling

@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ ... }:
 {
   # imports = [ inputs.vicinae.homeManagerModules.default ];
 

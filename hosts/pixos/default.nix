@@ -1,54 +1,47 @@
 {
-  self,
-  inputs,
+  # self,
+  # inputs,
   pkgs,
   ...
 }:
 
-let
-  # profiles = import ../../home/profiles;
-in
+# let
+#   # profiles = import ../../home/profiles;
+# in
 {
   imports = [
     ./hardware-rog.nix
     # ../../modules/desktop
   ];
 
-  /*
-  * BOOT
-  */
+  # * BOOT
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.grub.useOSProber = true;
-  boot.initrd.luks.devices."luks-68378a77-352e-43eb-b788-37651a167357".device = "/dev/disk/by-uuid/68378a77-352e-43eb-b788-37651a167357";
+  boot.initrd.luks.devices."luks-68378a77-352e-43eb-b788-37651a167357".device =
+    "/dev/disk/by-uuid/68378a77-352e-43eb-b788-37651a167357";
 
-  /*
-  * Networking
-  */
+  # * Networking
   networking.hostName = "pixos";
   networking.networkmanager.enable = true;
 
-  /*
-  * Locale and timezone
-  */
+  # * Locale and timezone
   time.timeZone = "Europe/Paris";
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
-     LC_ADDRESS = "fr_FR.UTF-8";
-     LC_IDENTIFICATION = "fr_FR.UTF-8";
-     LC_MEASUREMENT = "fr_FR.UTF-8";
-     LC_MONETARY = "fr_FR.UTF-8";
-     LC_NAME = "fr_FR.UTF-8";
-     LC_NUMERIC = "fr_FR.UTF-8";
-     LC_PAPER = "fr_FR.UTF-8";
-     LC_TELEPHONE = "fr_FR.UTF-8";
-     LC_TIME = "fr_FR.UTF-8";
-   };
-   console.keyMap = "fr";
+    LC_ADDRESS = "fr_FR.UTF-8";
+    LC_IDENTIFICATION = "fr_FR.UTF-8";
+    LC_MEASUREMENT = "fr_FR.UTF-8";
+    LC_MONETARY = "fr_FR.UTF-8";
+    LC_NAME = "fr_FR.UTF-8";
+    LC_NUMERIC = "fr_FR.UTF-8";
+    LC_PAPER = "fr_FR.UTF-8";
+    LC_TELEPHONE = "fr_FR.UTF-8";
+    LC_TIME = "fr_FR.UTF-8";
+  };
+  console.keyMap = "fr";
 
-  /*
-  * Graphic env
-  */
+  # * Graphic env
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
   # Configure keymap in X11
@@ -57,9 +50,7 @@ in
     variant = "azerty";
   };
 
-  /*
-  * Sound
-  */
+  # * Sound
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -74,35 +65,40 @@ in
     #wireplumber.enable = true;
   };
 
-  /*
-  * Home & Users
-  */
+  # * Home & Users
   users.users."pi" = {
     isNormalUser = true;
     description = "Pierre";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
-
-
-  /*
-  * Packages
-  */
+  # * Packages
   programs.firefox.enable = true;
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    # icon glyphs only, so any other monospace font falls back to them
+    nerd-fonts.symbols-only
+    noto-fonts
+    noto-fonts-color-emoji
+  ];
 
   environment.systemPackages = with pkgs; [
     vim
     git
     wget
     docker-sbx
-    lazygit
   ];
   virtualisation.docker.enable = true;
 
-  /*
-  * Nix specific
-  */
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # * Nix specific
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nixpkgs.config.allowUnfree = true;
   system.stateVersion = "26.05";
 }

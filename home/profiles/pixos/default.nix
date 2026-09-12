@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -12,9 +12,16 @@
     ../../programs/vicinae
   ];
 
+  # GNOME's terminal (Console/Ptyxis) draws with the system monospace font
+  dconf.settings."org/gnome/desktop/interface" = {
+    monospace-font-name = "JetBrainsMono Nerd Font 11";
+  };
+
   home.packages = with pkgs; [
     gnome-calculator
     gnome-control-center
+
+    signal-desktop
 
     fastfetch
     zip
@@ -32,12 +39,12 @@
     # networking tools
     mtr # A network diagnostic tool
     iperf3
-    dnsutils  # `dig` + `nslookup`
+    dnsutils # `dig` + `nslookup`
     ldns # replacement of `dig`, it provide the command `drill`
     aria2 # A lightweight multi-protocol & multi-source command-line download utility
     socat # replacement of openbsd-netcat
     nmap # A utility for network discovery and security auditing
-    ipcalc  # it is a calculator for the IPv4/v6 addresses
+    ipcalc # it is a calculator for the IPv4/v6 addresses
 
     # misc
     cowsay
@@ -55,7 +62,7 @@
     # it provides the command `nom` works just like `nix`
     # with more details log output
     nix-output-monitor
-    btop  # replacement of htop/nmon
+    btop # replacement of htop/nmon
     iotop # io monitoring
     iftop # network monitoring
 

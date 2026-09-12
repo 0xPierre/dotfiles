@@ -6,7 +6,7 @@
     # made available on Zed's PATH through a wrapper
     extraPackages = with pkgs; [
       nil # nix language server
-      nixfmt-rfc-style
+      nixfmt
       markdown-oxide
       shellcheck
       vscode-langservers-extracted

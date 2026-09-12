@@ -1,10 +1,9 @@
-{ pkgs, self, ... }:
-# media - control and enjoy audio/video
+# { pkgs, ... }:
 {
   imports = [
   ];
 
-  home.packages = with pkgs; [
+  # home.packages = with pkgs; [
 
-  ];
+  # ];
 }
