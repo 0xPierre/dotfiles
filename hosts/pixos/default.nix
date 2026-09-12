@@ -45,6 +45,10 @@
   console.keyMap = "fr";
 
   # * Graphic env
+  services.xserver.xkb = {
+    layout = "fr";
+    variant = "azerty";
+  }
 
   # * Sound
   services.pulseaudio.enable = false;
