@@ -5,12 +5,13 @@
   ...
 }:
 let
-  extension = shortId: guid: {
+  extension = shortId: guid: extra: {
     name = guid;
     value = {
       install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${shortId}/latest.xpi";
       installation_mode = "normal_installed";
-    };
+    }
+    // extra;
   };
 
   prefs = {
