@@ -11,7 +11,7 @@ in
 {
   imports = [
     ./gnome
-    ./hyprland.nix
+    ./hyprland
   ];
 
   options.desktop = {

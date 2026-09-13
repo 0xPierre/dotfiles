@@ -1,5 +1,3 @@
-# Declares the `theme` options that home/specialisations.nix fills in.
-# Exposed by flake.nix as `self.modules.theme`.
 { lib, ... }:
 
 {
