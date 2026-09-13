@@ -16,6 +16,8 @@
       "nix"
       "toml"
       "dockerfile"
+      "lua"
+      "qml"
     ];
 
     userSettings = {
