@@ -7,7 +7,7 @@
 }:
 
 {
-  config = lib.mkIf config.desktop.gnome.enable {
+  config = lib.mkIf config.desktop.hyprland.enable {
     # wayland.windowManager.hyprland = {
     #   enable = true;
     #   package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;

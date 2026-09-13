@@ -4,7 +4,8 @@ NixOS configuration, based on the layout of [fufexan/dotfiles](https://github.co
 
 ```
 flake.nix              inputs + one nixosConfiguration per machine
-hosts/vm/              the test VM: hardware.nix + everything else
+hosts/<name>/          per-machine: hardware, disks, hostname, stateVersion
+system/                shared NixOS config, grouped into profiles (desktop, laptop)
 modules/desktop/       desktops (gnome/, hyprland), chosen per home profile
 modules/hardware/      hardware support (NVIDIA PRIME, ASUS ROG), imported by hosts
 modules/theme.nix      our own option declarations (self.modules.theme)
@@ -13,6 +14,27 @@ home/default.nix         base, shared by every profile
 home/profiles/           "user@host" -> list of home-manager modules
 home/terminal/           shell, CLI programs, terminal emulators
 home/editors/            editors (helix)
+```
+
+## How a host picks up system config
+
+`system/default.nix` is a plain attrset of module lists, not a module:
+
+```nix
+{ desktop = [ ./core ./network ./nix ... ]; laptop = desktop ++ [ ... ]; }
+```
+
+The host imports one profile, plus any opt-in piece by path:
+
+```nix
+# hosts/pixos/default.nix
+let system = import ../../system; in
+{
+  imports = system.laptop ++ [
+    ./hardware-rog.nix
+    ../../system/services/docker.nix
+  ];
+}
 ```
 
 ## How a host picks up a home profile
