@@ -3,6 +3,7 @@
 {
   imports = [
     ./gnome/home.nix
+    ./hyprland/home.nix
   ];
 
   options.desktop = {
