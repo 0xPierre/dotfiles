@@ -14,7 +14,7 @@
 
   # Desktops define in modules/desktop
   desktop.gnome.enable = true;
-  desktop.hyprland.enable = false;
+  desktop.hyprland.enable = true;
 
   home.packages = with pkgs; [
     gnome-calculator

@@ -28,6 +28,8 @@
 
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
+        cursor-theme = config.home.pointerCursor.name;
+        cursor-size = config.home.pointerCursor.size;
         monospace-font-name = "JetBrainsMono Nerd Font 11";
       };
 
