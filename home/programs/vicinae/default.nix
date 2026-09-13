@@ -1,9 +1,7 @@
-{ ... }:
+{ inputs, pkgs, ... }:
 {
-  # imports = [ inputs.vicinae.homeManagerModules.default ];
-
   programs.vicinae = {
-    enable = false;
+    enable = true;
     systemd.enable = true;
 
     settings = {
@@ -29,18 +27,13 @@
             connectionToggleable = true;
           };
         };
-        "applications" = {
-          preferences = {
-            launchPrefix = "uwsm app -- ";
-          };
-        };
       };
     };
 
-    # extensions = with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
-    #   # bluetooth
-    #   nix
-    #   wifi-commander
-    # ];
+    extensions = with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
+      # bluetooth
+      nix
+      wifi-commander
+    ];
   };
 }

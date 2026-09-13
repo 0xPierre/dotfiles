@@ -8,6 +8,7 @@ let
   lua = lib.generators.mkLuaInline;
   bind = key: action: { _args = [ key (lua action) ]; };
   mouseBind = key: action: { _args = [ key (lua action) { mouse = true; } ]; };
+  releaseBind = key: action: { _args = [ key (lua action) { release = true; } ]; };
 
   terminal = "foot";
 
@@ -18,6 +19,8 @@ let
 in
 {
   config = lib.mkIf config.desktop.hyprland.enable {
+    programs.vicinae.systemd.target = "hyprland-session.target";
+
     wayland.windowManager.hyprland = {
       enable = true;
       package = null;
@@ -52,8 +55,24 @@ in
 
           (mouseBind "SUPER + mouse:272" "hl.dsp.window.drag()")
           (mouseBind "SUPER + mouse:273" "hl.dsp.window.resize()")
+
+          (releaseBind "SUPER + SUPER_L" ''
+            function()
+              if not hl.get_active_workspace().has_fullscreen then
+                hl.dispatch(hl.dsp.exec_cmd("vicinae toggle"))
+              end
+            end
+          '')
         ]
         ++ workspaceBinds;
+
+        layer_rule = [
+          {
+            match.namespace = "^vicinae$";
+            blur = true;
+            ignore_alpha = 0.5;
+          }
+        ];
       };
     };
   };
