@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.grub.useOSProber = true;
-  boot.loader.systemd.enable = true;
+  boot.initrd.systemd.enable = true;
   boot.initrd.luks.devices."luks-68378a77-352e-43eb-b788-37651a167357".device =
     "/dev/disk/by-uuid/68378a77-352e-43eb-b788-37651a167357";
   boot.kernel.sysctl = {
@@ -42,7 +42,7 @@
     # Kernel panic on unexpected kernel behavior (e.g., oops)
     "kernel.panic_on_oops" = "1";
     # Disable loading of kernel modules
-    "kernel.modules_disabled" = 1
+    # "kernel.modules_disabled" = 1 N
     # Enable and configure the Yama Linux Security Module"
     "kernel.yama.ptrace_scope" = 1;
     # Harden the JIT compiler for BPF
@@ -106,7 +106,7 @@
     "page_alloc.shuffle=1" # Enable page allocator randomization
     "rng_core.default_quality=500" # Set HWRNG quality for TPM-based CSPRNG initialization
     "iommu=force"
-  ]
+  ];
 
   # * Networking
   networking.hostName = "pixos";
@@ -118,7 +118,7 @@
   security.sudo-rs = {
     enable = true;
     execWheelOnly = true;
-  }
+  };
 
   # * Locale and timezone
   time.timeZone = "Europe/Paris";
@@ -186,8 +186,8 @@
     daemon.settings = {
       no-new-privileges = true;
       userland-proxy = false;
-    }
-  }
+    };
+  };
 
   # * Networking
   services.tailscale.enable = true;
