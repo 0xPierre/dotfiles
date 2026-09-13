@@ -1,5 +1,16 @@
 { pkgs, ... }:
 
+let
+  # Allow to use signal even when changing desktop env
+  signal-desktop = pkgs.symlinkJoin {
+    name = "signal-desktop";
+    paths = [ pkgs.signal-desktop ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/signal-desktop --add-flags "--password-store=gnome-libsecret"
+    '';
+  };
+in
 {
   imports = [
     ../../programs/browsers/chromium.nix
