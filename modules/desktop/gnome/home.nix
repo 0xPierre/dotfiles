@@ -9,6 +9,9 @@
   ...
 }:
 
+let
+  wallpaper = ../../../assets/images/wallpaper.jpg;
+in
 {
   config = lib.mkIf config.desktop.gnome.enable {
     programs.gnome-shell = {
@@ -24,6 +27,11 @@
         favorite-apps = [
           "zen.desktop"
         ];
+      };
+      "org/gnome/desktop/background" = {
+        picture-uri = "file://${wallpaper}";
+        picture-uri-dark = "file://${wallpaper}";
+        picture-options = "zoom";
       };
 
       # color-scheme, cursor and themes are set by modules/desktop/gtk.nix
