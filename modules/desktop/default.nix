@@ -23,5 +23,10 @@ in
     home-manager.sharedModules = [ ./home.nix ];
 
     services.displayManager.gdm.enable = lib.mkIf (cfg.gnome.enable || cfg.hyprland.enable) true;
+
+    # Run Electron/Chromium apps natively on Wayland
+    environment.sessionVariables.NIXOS_OZONE_WL = lib.mkIf (
+      cfg.gnome.enable || cfg.hyprland.enable
+    ) "1";
   };
 }

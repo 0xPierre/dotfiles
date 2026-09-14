@@ -26,10 +26,8 @@
         ];
       };
 
+      # color-scheme, cursor and themes are set by modules/desktop/gtk.nix
       "org/gnome/desktop/interface" = {
-        color-scheme = "prefer-dark";
-        cursor-theme = config.home.pointerCursor.name;
-        cursor-size = config.home.pointerCursor.size;
         monospace-font-name = "JetBrainsMono Nerd Font 11";
       };
 

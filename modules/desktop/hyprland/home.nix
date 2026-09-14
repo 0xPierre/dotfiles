@@ -1,78 +1,108 @@
 {
   config,
   lib,
+  inputs,
+  pkgs,
   ...
 }:
 
 let
   lua = lib.generators.mkLuaInline;
-  bind = key: action: { _args = [ key (lua action) ]; };
-  mouseBind = key: action: { _args = [ key (lua action) { mouse = true; } ]; };
-  releaseBind = key: action: { _args = [ key (lua action) { release = true; } ]; };
-
-  terminal = "foot";
-
-  workspaceBinds = lib.concatMap (i: [
-    (bind "SUPER + code:${toString (i + 9)}" "hl.dsp.focus({ workspace = ${toString i} })")
-    (bind "SUPER + SHIFT + code:${toString (i + 9)}" "hl.dsp.window.move({ workspace = ${toString i} })")
-  ]) (lib.range 1 10);
 in
 {
+  imports = [
+    ./binds.nix
+    ./rules.nix
+    ./settings.nix
+
+    ./gammastep.nix
+    ./hypridle.nix
+    ./hyprlock.nix
+    ./hyprpaper.nix
+    ./polkit-agent.nix
+    ./swaync.nix
+    ./tailray.nix
+    ./waybar.nix
+    ./wlogout.nix
+  ];
+
   config = lib.mkIf config.desktop.hyprland.enable {
+    # Start Wayland services (bar, notifications, idle, ...) with Hyprland only, not in GNOME
+    wayland.systemd.target = "hyprland-session.target";
     programs.vicinae.systemd.target = "hyprland-session.target";
+
+    # Tie tray.target to the graphical session so tray apps start after it and stop with it
+    systemd.user.targets.tray.Unit = {
+      Requires = lib.mkForce [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+
+    home.packages = with pkgs; [
+      grim
+      slurp
+      wl-clipboard
+      inputs.hyprland-contrib.packages.${pkgs.stdenv.hostPlatform.system}.grimblast
+      playerctl
+    ];
+
+    # Media keys control the last active player
+    services.playerctld.enable = true;
+
+    # Monitor Layouts
+    services.kanshi = {
+      enable = true;
+      systemdTarget = "hyprland-session.target";
+      settings = [
+        {
+          profile.name = "laptop";
+          profile.outputs = [
+            {
+              criteria = "eDP-2";
+              scale = 1.6;
+            }
+          ];
+        }
+        {
+          profile.name = "home";
+          profile.outputs = [
+            {
+              criteria = "Samsung Electric Company C34H89x H1AK500000";
+              mode = "3440x1440@99.98Hz";
+              position = "0,0";
+            }
+            {
+              criteria = "eDP-2";
+              scale = 1.6;
+              position = "3440,540";
+            }
+            {
+              criteria = "Samsung Electric Company C24F390 H4ZKA06115";
+              mode = "1920x1080@60Hz";
+              position = "5040,360";
+            }
+          ];
+        }
+      ];
+    };
 
     wayland.windowManager.hyprland = {
       enable = true;
       package = null;
       portalPackage = null;
 
+      # General settings, binds and rules live in ./settings.nix, ./binds.nix and ./rules.nix
       settings = {
-        config = {
-          misc = {
-            disable_hyprland_logo = true;
-            disable_splash_rendering = true;
-          };
-
-          cursor.sync_gsettings_theme = false;
-
-          input = {
-            kb_layout = "fr";
-            follow_mouse = 1;
-          };
-        };
-
-        bind = [
-          (bind "SUPER + Q" ''hl.dsp.exec_cmd("${terminal}")'')
-          (bind "SUPER + C" "hl.dsp.window.close()")
-          (bind "SUPER + M" "hl.dsp.exit()")
-          (bind "SUPER + V" ''hl.dsp.window.float({ action = "toggle" })'')
-          (bind "SUPER + F" "hl.dsp.window.fullscreen()")
-
-          (bind "SUPER + left" ''hl.dsp.focus({ direction = "left" })'')
-          (bind "SUPER + right" ''hl.dsp.focus({ direction = "right" })'')
-          (bind "SUPER + up" ''hl.dsp.focus({ direction = "up" })'')
-          (bind "SUPER + down" ''hl.dsp.focus({ direction = "down" })'')
-
-          (mouseBind "SUPER + mouse:272" "hl.dsp.window.drag()")
-          (mouseBind "SUPER + mouse:273" "hl.dsp.window.resize()")
-
-          (releaseBind "SUPER + SUPER_L" ''
-            function()
-              if not hl.get_active_workspace().has_fullscreen then
-                hl.dispatch(hl.dsp.exec_cmd("vicinae toggle"))
+        # A config reload resets monitor positions, so hand them back to kanshi.
+        on = {
+          _args = [
+            "config.reloaded"
+            (lua ''
+              function()
+                hl.exec_cmd("kanshictl reload")
               end
-            end
-          '')
-        ]
-        ++ workspaceBinds;
-
-        layer_rule = [
-          {
-            match.namespace = "^vicinae$";
-            blur = true;
-            ignore_alpha = 0.5;
-          }
-        ];
+            '')
+          ];
+        };
       };
     };
   };

@@ -1,13 +1,14 @@
 {
+  self,
   inputs,
   ...
 }:
 {
   imports = [
-    # ./specialisations.nix
+    ./specialisations.nix
     ./terminal
     inputs.nix-index-db.homeModules.nix-index
-    # self.modules.theme
+    self.modules.theme
   ];
 
   home = {
