@@ -8,6 +8,17 @@ let
   lua = lib.generators.mkLuaInline;
 in
 {
+  imports = [
+    ./settings.nix
+    ./binds.nix
+    ./hyprpaper.nix
+    ./hyprlock.nix
+    ./hypridle.nix
+    ./waybar.nix
+    ./swaync.nix
+    ./wlogout.nix
+  ];
+
   config = lib.mkIf config.desktop.hyprland.enable {
     # Start Wayland services with Hyprland only, not in GNOME
     wayland.systemd.target = "hyprland-session.target";
@@ -55,35 +66,16 @@ in
       package = null;
       portalPackage = null;
 
-      settings = {
-        config.input.kb_layout = "fr";
-
-        bind = [
-          {
-            _args = [
-              "SUPER + Q"
-              (lua ''hl.dsp.exec_cmd("foot")'')
-            ];
-          }
-          {
-            _args = [
-              "SUPER + M"
-              (lua "hl.dsp.exit()")
-            ];
-          }
+      # A config reload resets monitor positions, so hand them back to kanshi.
+      settings.on = {
+        _args = [
+          "config.reloaded"
+          (lua ''
+            function()
+              hl.exec_cmd("kanshictl reload")
+            end
+          '')
         ];
-
-        # A config reload resets monitor positions, so hand them back to kanshi.
-        on = {
-          _args = [
-            "config.reloaded"
-            (lua ''
-              function()
-                hl.exec_cmd("kanshictl reload")
-              end
-            '')
-          ];
-        };
       };
     };
   };
