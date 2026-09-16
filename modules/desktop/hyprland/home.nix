@@ -1,8 +1,6 @@
 {
   config,
   lib,
-  inputs,
-  pkgs,
   ...
 }:
 
@@ -10,43 +8,10 @@ let
   lua = lib.generators.mkLuaInline;
 in
 {
-  imports = [
-    ./binds.nix
-    ./rules.nix
-    ./settings.nix
-
-    ./gammastep.nix
-    ./hypridle.nix
-    ./hyprlock.nix
-    ./hyprpaper.nix
-    ./polkit-agent.nix
-    ./swaync.nix
-    ./tailray.nix
-    ./waybar.nix
-    ./wlogout.nix
-  ];
-
   config = lib.mkIf config.desktop.hyprland.enable {
-    # Start Wayland services (bar, notifications, idle, ...) with Hyprland only, not in GNOME
+    # Start Wayland services with Hyprland only, not in GNOME
     wayland.systemd.target = "hyprland-session.target";
     programs.vicinae.systemd.target = "hyprland-session.target";
-
-    # Tie tray.target to the graphical session so tray apps start after it and stop with it
-    systemd.user.targets.tray.Unit = {
-      Requires = lib.mkForce [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
-    };
-
-    home.packages = with pkgs; [
-      grim
-      slurp
-      wl-clipboard
-      inputs.hyprland-contrib.packages.${pkgs.stdenv.hostPlatform.system}.grimblast
-      playerctl
-    ];
-
-    # Media keys control the last active player
-    services.playerctld.enable = true;
 
     # Monitor Layouts
     services.kanshi = {
@@ -90,8 +55,24 @@ in
       package = null;
       portalPackage = null;
 
-      # General settings, binds and rules live in ./settings.nix, ./binds.nix and ./rules.nix
       settings = {
+        config.input.kb_layout = "fr";
+
+        bind = [
+          {
+            _args = [
+              "SUPER + Q"
+              (lua ''hl.dsp.exec_cmd("foot")'')
+            ];
+          }
+          {
+            _args = [
+              "SUPER + M"
+              (lua "hl.dsp.exit()")
+            ];
+          }
+        ];
+
         # A config reload resets monitor positions, so hand them back to kanshi.
         on = {
           _args = [
