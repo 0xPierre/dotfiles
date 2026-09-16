@@ -33,6 +33,9 @@ in
 
     signal-desktop
 
+    exegol
+    claude-code
+
     fastfetch
     zip
     xz
