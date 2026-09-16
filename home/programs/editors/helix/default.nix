@@ -14,7 +14,7 @@
     ];
 
     settings = {
-      theme = "catppucin-mocha";
+      theme = "catppucin_mocha";
       editor = {
         color-modes = true;
         completion-trigger-len = 1;

@@ -1,10 +1,7 @@
-# Neutral dark glass palette shared by the Hyprland desktop pieces.
-# Plain attrset, not a module: `import ./palette.nix`.
 {
   wallpaper = ../../../assets/images/wallpaper.jpg;
   font = "JetBrainsMono Nerd Font";
 
-  # hex without leading #
   base = "141416";
   surface = "1f1f23";
   overlay = "2a2a30";

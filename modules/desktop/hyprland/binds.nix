@@ -1,8 +1,6 @@
 {
   config,
   lib,
-  pkgs,
-  inputs,
   ...
 }:
 
@@ -26,19 +24,16 @@ let
   };
 
   exec = cmd: "hl.dsp.exec_cmd(${lib.generators.toLua { } cmd})";
+  noctalia = cmd: exec "noctalia msg ${cmd}";
 
   terminal = "kitty";
-  grimblast = lib.getExe inputs.hyprland-contrib.packages.${pkgs.stdenv.hostPlatform.system}.grimblast;
-  screenshot =
-    target:
-    "mkdir -p ~/Pictures/Screenshots && ${grimblast} --notify --freeze copysave ${target} ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png";
 
-  directions = {
-    left = "left";
-    right = "right";
-    up = "up";
-    down = "down";
-  };
+  directions = [
+    "left"
+    "right"
+    "up"
+    "down"
+  ];
   resizeSteps = {
     left = "x = -40, y = 0";
     right = "x = 40, y = 0";
@@ -46,13 +41,11 @@ let
     down = "x = 0, y = 40";
   };
 
-  directionBinds = lib.concatLists (
-    lib.mapAttrsToList (key: dir: [
-      (bind "SUPER + ${key}" ''hl.dsp.focus({ direction = "${dir}" })'')
-      (bind "SUPER + SHIFT + ${key}" ''hl.dsp.window.swap({ direction = "${dir}" })'')
-      (repeatBind "SUPER + CTRL + ${key}" "hl.dsp.window.resize({ ${resizeSteps.${key}}, relative = true })")
-    ]) directions
-  );
+  directionBinds = lib.concatMap (dir: [
+    (bind "SUPER + ${dir}" ''hl.dsp.focus({ direction = "${dir}" })'')
+    (bind "SUPER + SHIFT + ${dir}" ''hl.dsp.window.swap({ direction = "${dir}" })'')
+    (repeatBind "SUPER + CTRL + ${dir}" "hl.dsp.window.resize({ ${resizeSteps.${dir}}, relative = true })")
+  ]) directions;
 
   # AZERTY: digits need Shift, so bind the number row by keycode (10 = "1" ... 19 = "0")
   workspaceBinds = lib.concatMap (i: [
@@ -62,21 +55,21 @@ let
 in
 {
   config = lib.mkIf config.desktop.hyprland.enable {
-    home.packages = with pkgs; [
-      brightnessctl
-      playerctl
-      pavucontrol
-    ];
-
     wayland.windowManager.hyprland.settings.bind = [
       # apps
       (bind "SUPER + Return" (exec terminal))
       (bind "SUPER + space" (exec "vicinae toggle"))
-      (bind "SUPER + N" (exec "swaync-client -t -sw"))
+
+      # noctalia
+      (bind "SUPER + N" (noctalia "panel-toggle control-center"))
+      (bind "SUPER + comma" (noctalia "settings-toggle"))
+      (bind "SUPER + SHIFT + V" (noctalia "panel-toggle clipboard"))
+      (bind "SUPER + W" (noctalia "panel-toggle wallpaper"))
+      (bind "ALT + Tab" (noctalia "window-switcher"))
 
       # session
-      (bind "SUPER + L" (exec "loginctl lock-session"))
-      (bind "SUPER + Escape" (exec "pkill wlogout || wlogout -p layer-shell"))
+      (bind "SUPER + L" (noctalia "session lock"))
+      (bind "SUPER + Escape" (noctalia "panel-toggle session"))
 
       # windows
       (bind "SUPER + Q" "hl.dsp.window.close()")
@@ -95,21 +88,21 @@ in
       (bind "SUPER + mouse_up" ''hl.dsp.focus({ workspace = "e-1" })'')
 
       # screenshots: saved to ~/Pictures/Screenshots and copied
-      (bind "Print" (exec (screenshot "area")))
-      (bind "SHIFT + Print" (exec (screenshot "output")))
-      (bind "SUPER + Print" (exec (screenshot "active")))
+      (bind "Print" (noctalia "screenshot-region"))
+      (bind "SHIFT + Print" (noctalia "screenshot-fullscreen"))
+      (bind "SUPER + Print" (noctalia "screenshot-annotate"))
 
-      # media
-      (lockedRepeatBind "XF86AudioRaiseVolume" (exec "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"))
-      (lockedRepeatBind "XF86AudioLowerVolume" (exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
-      (lockedBind "XF86AudioMute" (exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
-      (lockedBind "XF86AudioMicMute" (exec "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
-      (lockedRepeatBind "XF86MonBrightnessUp" (exec "brightnessctl -e4 -n2 set 5%+"))
-      (lockedRepeatBind "XF86MonBrightnessDown" (exec "brightnessctl -e4 -n2 set 5%-"))
-      (lockedBind "XF86AudioPlay" (exec "playerctl play-pause"))
-      (lockedBind "XF86AudioPause" (exec "playerctl play-pause"))
-      (lockedBind "XF86AudioNext" (exec "playerctl next"))
-      (lockedBind "XF86AudioPrev" (exec "playerctl previous"))
+      # media, with Noctalia's OSD
+      (lockedRepeatBind "XF86AudioRaiseVolume" (noctalia "volume-up"))
+      (lockedRepeatBind "XF86AudioLowerVolume" (noctalia "volume-down"))
+      (lockedBind "XF86AudioMute" (noctalia "volume-mute"))
+      (lockedBind "XF86AudioMicMute" (noctalia "mic-mute"))
+      (lockedRepeatBind "XF86MonBrightnessUp" (noctalia "brightness-up"))
+      (lockedRepeatBind "XF86MonBrightnessDown" (noctalia "brightness-down"))
+      (lockedBind "XF86AudioPlay" (noctalia "media toggle"))
+      (lockedBind "XF86AudioPause" (noctalia "media toggle"))
+      (lockedBind "XF86AudioNext" (noctalia "media next"))
+      (lockedBind "XF86AudioPrev" (noctalia "media previous"))
     ]
     ++ directionBinds
     ++ workspaceBinds;

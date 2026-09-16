@@ -11,12 +11,7 @@ in
   imports = [
     ./settings.nix
     ./binds.nix
-    ./hyprpaper.nix
-    ./hyprlock.nix
-    ./hypridle.nix
-    ./waybar.nix
-    ./swaync.nix
-    ./wlogout.nix
+    ./noctalia.nix
   ];
 
   config = lib.mkIf config.desktop.hyprland.enable {
@@ -33,8 +28,8 @@ in
           profile.name = "laptop";
           profile.outputs = [
             {
-              criteria = "eDP-2";
-              scale = 1.6;
+              criteria = "BOE NE173QHM-NZ2 Unknown"; # laptop panel (no EDID serial)
+              scale = 1.25;
             }
           ];
         }
@@ -47,14 +42,14 @@ in
               position = "0,0";
             }
             {
-              criteria = "eDP-2";
-              scale = 1.6;
-              position = "3440,540";
+              criteria = "BOE NE173QHM-NZ2 Unknown"; # laptop panel (no EDID serial)
+              scale = 1.25;
+              position = "3440,288";
             }
             {
               criteria = "Samsung Electric Company C24F390 H4ZKA06115";
               mode = "1920x1080@60Hz";
-              position = "5040,360";
+              position = "5488,360";
             }
           ];
         }

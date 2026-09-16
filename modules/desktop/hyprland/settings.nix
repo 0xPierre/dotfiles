@@ -29,7 +29,12 @@ let
       )
     ];
   };
-  env = name: value: { _args = [ name value ]; };
+  env = name: value: {
+    _args = [
+      name
+      value
+    ];
+  };
 in
 {
   config = lib.mkIf config.desktop.hyprland.enable {
@@ -96,7 +101,7 @@ in
           force_default_wallpaper = 0;
           disable_hyprland_logo = true;
           disable_splash_rendering = true;
-          # Wake the screen on input after hypridle turned it off
+          # Wake the screen on input after idle turned it off
           mouse_move_enables_dpms = true;
           key_press_enables_dpms = true;
         };
@@ -113,10 +118,46 @@ in
       };
 
       curve = [
-        (curve "easeOutQuint" [ [ 0.23 1 ] [ 0.32 1 ] ])
-        (curve "linear" [ [ 0 0 ] [ 1 1 ] ])
-        (curve "almostLinear" [ [ 0.5 0.5 ] [ 0.75 1 ] ])
-        (curve "quick" [ [ 0.15 0 ] [ 0.1 1 ] ])
+        (curve "easeOutQuint" [
+          [
+            0.23
+            1
+          ]
+          [
+            0.32
+            1
+          ]
+        ])
+        (curve "linear" [
+          [
+            0
+            0
+          ]
+          [
+            1
+            1
+          ]
+        ])
+        (curve "almostLinear" [
+          [
+            0.5
+            0.5
+          ]
+          [
+            0.75
+            1
+          ]
+        ])
+        (curve "quick" [
+          [
+            0.15
+            0
+          ]
+          [
+            0.1
+            1
+          ]
+        ])
       ];
 
       animation = [
@@ -147,22 +188,49 @@ in
         {
           _args = [
             {
-              name = "float-utilities";
-              match.class = "^(org.pulseaudio.pavucontrol|blueman-manager|nm-connection-editor|xdg-desktop-portal-gtk)$";
+              name = "noctalia-settings";
+              match.class = "^dev.noctalia.Noctalia$";
               float = true;
+              size = [
+                1080
+                920
+              ];
             }
           ];
         }
       ];
 
+      # Keep empty workspaces visible in the Noctalia bar
+      workspace_rule = map (i: {
+        _args = [
+          {
+            workspace = toString i;
+            persistent = true;
+          }
+        ];
+      }) (lib.range 1 5);
+
       layer_rule = [
         {
           _args = [
             {
-              name = "blur-shell";
-              match.namespace = "^(waybar|swaync-control-center|swaync-notification-window|logout_dialog)$";
+              name = "vicinae";
+              match.namespace = "^vicinae$";
+              no_anim = true;
               blur = true;
-              ignore_alpha = 0.2;
+              ignore_alpha = 0;
+            }
+          ];
+        }
+        {
+          _args = [
+            {
+              name = "noctalia";
+              match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+              no_anim = true;
+              blur = true;
+              blur_popups = true;
+              ignore_alpha = 0.5;
             }
           ];
         }

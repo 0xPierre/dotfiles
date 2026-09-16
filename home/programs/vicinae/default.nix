@@ -19,6 +19,9 @@
 
       launcher_window = {
         opacity = 0.5;
+        # "exclusive" (default) intermittently fails to grab focus on Hyprland and
+        # ignores close_on_focus_loss; "on_demand" lets Hyprland focus it on map.
+        layer_shell.keyboard_interactivity = "on_demand";
       };
 
       providers = {
