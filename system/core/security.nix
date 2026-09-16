@@ -16,6 +16,8 @@
     "kernel.unprivileged_bpf_disabled" = "1";
     # Kernel panic on unexpected kernel behavior (e.g., oops)
     "kernel.panic_on_oops" = "1";
+    # Reboot 10s after a panic instead of hanging, so the crash is saved in pstore
+    "kernel.panic" = "10";
     # Disable loading of kernel modules
     # "kernel.modules_disabled" = 1 N
     # Enable and configure the Yama Linux Security Module"
