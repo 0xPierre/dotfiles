@@ -10,4 +10,7 @@
     git
     wget
   ];
+
+  # Required for some programs like uv
+  programs.nix-ld.enable = true;
 }
