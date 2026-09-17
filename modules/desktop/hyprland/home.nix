@@ -11,7 +11,7 @@ in
   imports = [
     ./settings.nix
     ./binds.nix
-    ./noctalia.nix
+    ./noctalia
   ];
 
   config = lib.mkIf config.desktop.hyprland.enable {
