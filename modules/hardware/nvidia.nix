@@ -16,7 +16,8 @@
     nvidiaSettings = true;
 
     powerManagement.enable = true;
-    powerManagement.finegrained = true;
+    # RTD3 deadlocks suspend/resume while the dGPU drives the panel (gpu_mux_mode = 0)
+    powerManagement.finegrained = false;
     dynamicBoost.enable = true;
 
     prime.offload = {
