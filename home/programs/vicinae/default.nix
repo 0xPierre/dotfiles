@@ -5,23 +5,22 @@
     systemd.enable = true;
 
     settings = {
-      close_on_focus_loss = true;
+      # Must stay false: it forces on_demand keyboard interactivity, and Hyprland then
+      # hands focus back to the window under the cursor right after the launcher opens.
+      close_on_focus_loss = false;
       theme = {
         light = {
-          name = "vicinae-light";
+          name = "catppuccin-latte";
           icon_theme = "default";
         };
         dark = {
-          name = "vicinae-dark";
+          name = "catppuccin-mocha";
           icon_theme = "default";
         };
       };
 
       launcher_window = {
         opacity = 0.5;
-        # "exclusive" (default) intermittently fails to grab focus on Hyprland and
-        # ignores close_on_focus_loss; "on_demand" lets Hyprland focus it on map.
-        layer_shell.keyboard_interactivity = "on_demand";
       };
 
       providers = {
