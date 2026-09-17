@@ -103,8 +103,11 @@
         };
 
         lsp = {
-          nil.initialization_options.formatting.command = [ "nixfmt" ];
           # use nixpkgs binaries: the ones Zed downloads are dynamically linked and don't run on NixOS
+          nil = {
+            binary.path = "${pkgs.nil}/bin/nil";
+            initialization_options.formatting.command = [ "${pkgs.nixfmt}/bin/nixfmt" ];
+          };
           ruff.binary = {
             path = "${pkgs.ruff}/bin/ruff";
             arguments = [ "server" ];
