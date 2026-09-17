@@ -12,7 +12,7 @@
 }:
 
 let
-  p = import ./palette.nix;
+  p = import ../../palette.nix;
   brightnessctl = lib.getExe pkgs.brightnessctl;
 in
 {
@@ -47,7 +47,7 @@ in
         theme = {
           mode = "dark";
           source = "builtin";
-          builtin = "Noctalia";
+          builtin = "Catppuccin";
         };
 
         # Same image as GNOME (modules/desktop/gnome/home.nix)

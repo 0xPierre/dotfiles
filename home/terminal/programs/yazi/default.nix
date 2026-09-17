@@ -12,12 +12,19 @@
   # general file info
   home.packages = [ pkgs.exiftool ];
 
-  xdg.configFile."yazi/flavors/base16.yazi".source = pkgs.fetchFromGitHub {
-    owner = "matt-dong-123";
-    repo = "base16.yazi";
-    rev = "ed793528890e2b37595c76b70c212ccfdc81d9ae";
-    hash = "sha256-1WhixzYE1zsXg9o6T/YKWJgzfRZnzsmpiUIfi+j4H9Q=";
-  };
+  xdg.configFile =
+    let
+      flavors = pkgs.fetchFromGitHub {
+        owner = "yazi-rs";
+        repo = "flavors";
+        rev = "20b47bfd78880c2674899597fd26bc01b21ff48c";
+        hash = "sha256-NGnfrQdsnQITKCZ0oh6DCxeCR2ozJoPAZetsi3ghHAI=";
+      };
+    in
+    {
+      "yazi/flavors/catppuccin-mocha.yazi".source = "${flavors}/catppuccin-mocha.yazi";
+      "yazi/flavors/catppuccin-latte.yazi".source = "${flavors}/catppuccin-latte.yazi";
+    };
 
   # yazi file manager
   programs.yazi = {
@@ -38,8 +45,8 @@
     };
 
     theme = {
-      flavor.dark = "base16";
-      flavor.light = "base16";
+      flavor.dark = "catppuccin-mocha";
+      flavor.light = "catppuccin-latte";
     };
 
     # Run ripdrag when pressing C-n

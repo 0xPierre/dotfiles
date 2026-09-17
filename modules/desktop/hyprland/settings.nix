@@ -5,7 +5,7 @@
 }:
 
 let
-  p = import ./palette.nix;
+  p = import ../../palette.nix;
   rgba = hex: alpha: "rgba(${hex}${alpha})";
 
   curve = name: points: {

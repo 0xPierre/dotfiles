@@ -18,6 +18,7 @@
       "dockerfile"
       "lua"
       "qml"
+      "catppuccin"
     ];
 
     userSettings = {
@@ -28,8 +29,8 @@
 
       theme = {
         mode = "system";
-        light = "One Light";
-        dark = "One Dark";
+        light = "Catppuccin Latte";
+        dark = "Catppuccin Mocha";
       };
 
       autosave.after_delay.milliseconds = 1000;

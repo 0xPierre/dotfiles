@@ -1,4 +1,4 @@
-# Qt theming, shared by every desktop: libadwaita look through Kvantum,
+# Qt theming, shared by every desktop: Catppuccin Mocha through Kvantum,
 # configured with qt6ct.
 {
   config,
@@ -10,12 +10,9 @@
 let
   cfg = config.desktop;
 
-  KvLibadwaita = pkgs.fetchFromGitHub {
-    owner = "GabePoel";
-    repo = "KvLibadwaita";
-    rev = "1f4e0bec44b13dabfa1fe4047aa8eeaccf2f3557";
-    hash = "sha256-32RlnRBNJajD0Ps+vZSwVfDj6HzPpZjfm/LBG7u0eDg=";
-    sparseCheckout = [ "src" ];
+  kvantumTheme = pkgs.catppuccin-kvantum.override {
+    variant = "mocha";
+    accent = "mauve";
   };
 in
 {
@@ -45,12 +42,10 @@ in
       };
 
       kvantum.enable = true;
-      kvantum.settings.General.theme = "KvLibadwaitaDark";
+      kvantum.settings.General.theme = "catppuccin-mocha-mauve";
     };
 
-    xdg.configFile."Kvantum" = {
-      source = "${KvLibadwaita}/src";
-      recursive = true;
-    };
+    xdg.configFile."Kvantum/catppuccin-mocha-mauve".source =
+      "${kvantumTheme}/share/Kvantum/catppuccin-mocha-mauve";
   };
 }

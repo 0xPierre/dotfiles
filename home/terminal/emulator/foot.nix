@@ -45,48 +45,58 @@
           beam-thickness = 1;
         };
 
+        # Catppuccin Mocha (https://github.com/catppuccin/foot)
         colors-dark = {
           inherit alpha blur;
-          foreground = "abb2bf";
-          background = "1e2127";
-          regular0 = "1e2127"; # black
-          regular1 = "e06c75"; # red
-          regular2 = "98c379"; # green
-          regular3 = "d19a66"; # yellow
-          regular4 = "61afef"; # blue
-          regular5 = "c678dd"; # magenta
-          regular6 = "56b6c2"; # cyan
-          regular7 = "abb2bf"; # white
-          bright0 = "5c6370"; # bright black
-          bright1 = "e06c75"; # bright red
-          bright2 = "98c379"; # bright green
-          bright3 = "d19a66"; # bright yellow
-          bright4 = "61afef"; # bright blue
-          bright5 = "c678dd"; # bright magenta
-          bright6 = "56b6c2"; # bright cyan
-          bright7 = "ffffff"; # bright white
+          cursor = "11111b f5e0dc";
+          foreground = "cdd6f4";
+          background = "1e1e2e";
+          regular0 = "45475a"; # black
+          regular1 = "f38ba8"; # red
+          regular2 = "a6e3a1"; # green
+          regular3 = "f9e2af"; # yellow
+          regular4 = "89b4fa"; # blue
+          regular5 = "f5c2e7"; # magenta
+          regular6 = "94e2d5"; # cyan
+          regular7 = "bac2de"; # white
+          bright0 = "585b70"; # bright black
+          bright1 = "f38ba8"; # bright red
+          bright2 = "a6e3a1"; # bright green
+          bright3 = "f9e2af"; # bright yellow
+          bright4 = "89b4fa"; # bright blue
+          bright5 = "f5c2e7"; # bright magenta
+          bright6 = "94e2d5"; # bright cyan
+          bright7 = "a6adc8"; # bright white
+          selection-foreground = "cdd6f4";
+          selection-background = "414356";
+          urls = "89b4fa";
         };
 
+        # Catppuccin Latte
         colors-light = {
           inherit alpha blur;
-          foreground = "383a42"; # Text
-          background = "f9f9f9"; # Base
-          regular0 = "000000"; # Surface 1
-          regular1 = "e45649"; # red
-          regular2 = "50a14f"; # green
-          regular3 = "986801"; # yellow
-          regular4 = "4078f2"; # blue
-          regular5 = "a626a4"; # maroon
-          regular6 = "0184bc"; # teal
-          regular7 = "a0a1a7"; # Subtext 1
-          bright0 = "383a42"; # Surface 2
-          bright1 = "e45649"; # red
-          bright2 = "50a14f"; # green
-          bright3 = "986801"; # yellow
-          bright4 = "4078f2"; # blue
-          bright5 = "a626a4"; # maroon
-          bright6 = "0184bc"; # teal
-          bright7 = "ffffff"; # Subtext 0
+          cursor = "eff1f5 dc8a78";
+          foreground = "4c4f69";
+          background = "eff1f5";
+          regular0 = "5c5f77"; # black
+          regular1 = "d20f39"; # red
+          regular2 = "40a02b"; # green
+          regular3 = "df8e1d"; # yellow
+          regular4 = "1e66f5"; # blue
+          regular5 = "ea76cb"; # magenta
+          regular6 = "179299"; # cyan
+          regular7 = "acb0be"; # white
+          bright0 = "6c6f85"; # bright black
+          bright1 = "d20f39"; # bright red
+          bright2 = "40a02b"; # bright green
+          bright3 = "df8e1d"; # bright yellow
+          bright4 = "1e66f5"; # bright blue
+          bright5 = "ea76cb"; # bright magenta
+          bright6 = "179299"; # bright cyan
+          bright7 = "bcc0cc"; # bright white
+          selection-foreground = "4c4f69";
+          selection-background = "ccced7";
+          urls = "1e66f5";
         };
       };
   };
