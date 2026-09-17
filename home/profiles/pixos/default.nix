@@ -93,4 +93,6 @@ in
 
     uv
   ];
+
+  networking.extraHosts = "120.0.0.1 api.agent.local";
 }
