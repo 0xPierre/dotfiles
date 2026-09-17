@@ -19,6 +19,7 @@
       "lua"
       "qml"
       "catppuccin"
+      "ruff"
     ];
 
     userSettings = {
