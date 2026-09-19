@@ -13,6 +13,7 @@ let
 in
 {
   imports = [
+    ../../programs/browsers/brave.nix
     ../../programs/browsers/chromium.nix
     ../../programs/browsers/firefox.nix
     ../../programs/browsers/zen.nix
@@ -92,7 +93,6 @@ in
     usbutils # lsusb
 
     uv
+    wireguard-tools
   ];
-
-  networking.extraHosts = "120.0.0.1 api.agent.local";
 }
