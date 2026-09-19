@@ -99,11 +99,9 @@ in
           };
         };
 
-        # Internal panel runs on the NVIDIA GPU (MUX mode)
-        brightness.monitor.eDP-1 = {
-          backend = "backlight";
-          backlight_device = "nvidia_0";
-        };
+        # In hybrid MUX mode the panel hangs off the iGPU, so the backlight device
+        # is amdgpu's, not nvidia_0. Left to Noctalia's own detection.
+        brightness.monitor.eDP-1.backend = "backlight";
 
         notification.layer = "overlay";
 
@@ -137,5 +135,37 @@ in
         };
       };
     };
+
+    # Same three captures as the Print binds (../binds.nix), reachable from the
+    # app launcher. The short sleep lets the launcher window disappear first,
+    # otherwise it ends up in the frame Noctalia freezes.
+    xdg.desktopEntries =
+      let
+        shot =
+          mode:
+          pkgs.writeShellScript "noctalia-screenshot-${mode}" ''
+            sleep 0.4
+            exec ${lib.getExe config.programs.noctalia.package} msg screenshot-${mode}
+          '';
+        entry = mode: title: {
+          name = title;
+          genericName = "Screenshot";
+          comment = "Saved to ~/Pictures/Screenshots and copied to the clipboard";
+          exec = "${shot mode}";
+          icon = "camera-photo-symbolic";
+          terminal = false;
+          startupNotify = false;
+          categories = [
+            "Utility"
+            "Graphics"
+          ];
+          settings.Keywords = "screenshot;capture;screen;grab;snip;";
+        };
+      in
+      {
+        noctalia-screenshot-region = entry "region" "Screenshot Region";
+        noctalia-screenshot-fullscreen = entry "fullscreen" "Screenshot Full Screen";
+        noctalia-screenshot-annotate = entry "annotate" "Screenshot Annotate";
+      };
   };
 }
