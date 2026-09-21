@@ -24,6 +24,7 @@
       "ruff"
       "biome"
       "vue"
+      "typst"
     ];
 
     userSettings =

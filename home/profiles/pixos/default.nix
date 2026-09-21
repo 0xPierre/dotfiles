@@ -94,5 +94,6 @@ in
 
     uv
     wireguard-tools
+    typst
   ];
 }

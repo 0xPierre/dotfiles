@@ -65,6 +65,7 @@
     '';
 
     shellAliases = {
+      dc = "docker compose";
       grep = "grep --color";
       ip = "ip --color";
       l = "eza -l";
