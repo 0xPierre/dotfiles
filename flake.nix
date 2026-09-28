@@ -54,7 +54,7 @@
     {
       modules.theme = ./modules/theme.nix;
 
-
+      devShells.${system} = import ./devshells { inherit pkgs; };
 
       nixosConfigurations.pixos = nixpkgs.lib.nixosSystem {
         inherit system;

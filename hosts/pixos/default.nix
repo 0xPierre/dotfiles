@@ -8,6 +8,7 @@ in
     ../../modules/desktop
     ../../modules/hardware/nvidia.nix
     ../../modules/hardware/asus-rog.nix
+    ../../modules/hardware/sdr.nix
   ];
 
   networking.hostName = "pixos";

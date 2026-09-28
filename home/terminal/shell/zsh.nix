@@ -57,6 +57,11 @@
           print -n "\e]133;C\e\\"
       }
 
+      # enter a dev shell from the dotfiles flake, e.g. `dev sdr`
+      function dev {
+          nix develop "$HOME/Documents/Projects/dotfiles#$1" -c "$SHELL"
+      }
+
       ${lib.optionalString config.services.gpg-agent.enable ''
         gnupg_path=$(ls $XDG_RUNTIME_DIR/gnupg)
         export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gnupg/$gnupg_path/S.gpg-agent.ssh"
