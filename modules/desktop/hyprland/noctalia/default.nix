@@ -91,10 +91,14 @@ in
               action = "screen_off";
               enabled = true;
             };
+            # TEMPORARY(Not so temporary for the moment): disabled, suspend hard-kills this machine. s2idle wedges
+            # the SMU (AZAL._PS3 -> ALIB -> AE_AML_LOOP_TIMEOUT, then amd_pmc
+            # "suspend failed: -110"), see system/services/power.nix.
+            # Re-enable once a suspend survives on this firmware.
             suspend = {
               timeout = 900;
               action = "lock_and_suspend";
-              enabled = true;
+              enabled = false;
             };
           };
         };

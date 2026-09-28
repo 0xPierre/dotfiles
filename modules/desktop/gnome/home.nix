@@ -39,6 +39,14 @@ in
         monospace-font-name = "JetBrainsMono Nerd Font 11";
       };
 
+      # TEMPORARY: never let GNOME suspend, it hard-kills this machine
+      # (see system/services/power.nix for the SMU/ALIB details).
+      "org/gnome/settings-daemon/plugins/power" = {
+        sleep-inactive-ac-type = "nothing";
+        sleep-inactive-battery-type = "nothing";
+        power-button-action = "interactive";
+      };
+
       "org/gnome/desktop/wm/preferences" = {
         button-layout = "appmenu:minimize,maximize,close";
       };
