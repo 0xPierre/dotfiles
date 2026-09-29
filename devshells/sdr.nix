@@ -4,6 +4,11 @@ pkgs.mkShell {
   name = "sdr";
 
   packages = with pkgs; [
-    gnuradio # includes gnuradio-companion
+    libbladeRF              # bladeRF-cli, bibliothèque
+    soapysdr-with-plugins   # SoapySDR + module bladeRF
+    gqrx                    # récepteur simple pour débuter
+    sdrpp                   # SDR++, alternative moderne
+    gnuradio
+    rtl-sdr                 # outils de la clé RTL
   ];
 }
