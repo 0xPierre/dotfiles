@@ -82,7 +82,9 @@ in
 
     # system call monitoring
     strace # system call monitoring
-    ltrace # library call monitoring
+    # library call monitoring
+    # Tests disabled: demangle.exp fails with the current toolchain
+    (ltrace.overrideAttrs { doCheck = false; })
     lsof # list open files
 
     # system tools
