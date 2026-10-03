@@ -25,6 +25,7 @@
       "biome"
       "vue"
       "typst"
+      "terraform"
     ];
 
     userSettings =
