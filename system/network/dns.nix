@@ -1,0 +1,69 @@
+{ lib, pkgs, ... }:
+let
+  # strict DNS breaks captive portals: temporarily use the network's own resolver, in plaintext
+  captive-dns = pkgs.writeShellApplication {
+    name = "captive-dns";
+    runtimeInputs = with pkgs; [
+      iproute2
+      networkmanager
+      systemd
+      gawk
+      coreutils
+    ];
+    text = ''
+      iface=$(ip route show default | awk '{print $5; exit}')
+      case "''${1:-}" in
+        on)
+          read -ra servers <<< "$(nmcli -g IP4.DNS device show "$iface" | tr '|' ' ')"
+          resolvectl dns "$iface" "''${servers[@]}"
+          resolvectl domain "$iface" '~.'
+          echo "plaintext DNS on $iface (''${servers[*]}), run 'captive-dns off' once logged in"
+          ;;
+        off) resolvectl revert "$iface" ;;
+        *) echo "usage: captive-dns on|off" >&2; exit 1 ;;
+      esac
+    '';
+  };
+in
+{
+  # DoH to Quad9, resolved forwards everything here
+  services.dnscrypt-proxy = {
+    enable = true;
+    settings = {
+      listen_addresses = [ "127.0.0.1:53" ];
+      server_names = [ "quad9-doh-ip4-port443-filter-pri" ];
+      # only used to fetch the signed resolver list, the stamp already carries the IP
+      bootstrap_resolvers = [
+        "9.9.9.9:53"
+        "149.112.112.112:53"
+      ];
+      # resolved caches already, upstream example pins records for at least 40 min
+      cache = false;
+    };
+  };
+
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNS = [ "127.0.0.1" ];
+      # send every query to dnscrypt-proxy, tailscale0 keeps its own ts.net routes
+      Domains = [ "~." ];
+      # no plaintext compiled-in fallback servers
+      FallbackDNS = [ ];
+      # Quad9 validates upstream, local validation breaks on some domains
+      DNSSEC = false;
+      LLMNR = false;
+      # avahi owns mDNS
+      MulticastDNS = false;
+    };
+  };
+
+  # NM would hand DHCP resolvers to resolved and they'd get queried in plaintext
+  networking.networkmanager = {
+    dns = lib.mkForce "none";
+    # separate switch, dns=none alone still pushes them to resolved
+    settings.main.systemd-resolved = false;
+  };
+
+  environment.systemPackages = [ captive-dns ];
+}

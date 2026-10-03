@@ -1,6 +1,7 @@
 {
   imports = [
     ./avahi.nix
+    ./dns.nix
     ./tailscale.nix
   ];
 
