@@ -79,8 +79,8 @@
       ppc = "powerprofilesctl";
       pf = "powerprofilesctl launch -p performance";
 
-      us = "systemctl --user"; # mnemonic for user systemctl
-      rs = "sudo systemctl"; # mnemonic for root systemctl
+      us = "systemctl --user";
+      rs = "sudo systemctl";
     }
     // lib.optionalAttrs config.programs.bat.enable { cat = "bat"; };
     shellGlobalAliases = {

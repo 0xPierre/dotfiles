@@ -53,7 +53,7 @@
           "A-e" = "move_next_word_end";
         };
         normal.space.u = {
-          f = ":format"; # format using LSP formatter
+          f = ":format";
           w = ":set whitespace.render all";
           W = ":set whitespace.render none";
         };

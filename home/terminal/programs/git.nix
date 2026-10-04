@@ -34,7 +34,7 @@
           ad = "add";
 
           b = "branch";
-          ba = "branch -a"; # list remote branches
+          ba = "branch -a";
           bd = "branch --delete";
           bdd = "branch -D";
 

@@ -9,7 +9,6 @@
     # ./theme/icons.nix
   ];
 
-  # general file info
   home.packages = [ pkgs.exiftool ];
 
   xdg.configFile =
@@ -26,7 +25,6 @@
       "yazi/flavors/catppuccin-latte.yazi".source = "${flavors}/catppuccin-latte.yazi";
     };
 
-  # yazi file manager
   programs.yazi = {
     enable = true;
 
@@ -49,7 +47,6 @@
       flavor.light = "catppuccin-latte";
     };
 
-    # Run ripdrag when pressing C-n
     keymap.mgr.prepend_keymap =
       let
         ripdrag = "shell -- ${lib.getExe pkgs.ripdrag} %s -ax 2>/dev/null &";

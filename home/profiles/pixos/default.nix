@@ -44,21 +44,21 @@ in
     p7zip
 
     # utils
-    ripgrep # recursively searches directories for a regex pattern
-    jq # A lightweight and flexible command-line JSON processor
-    yq-go # yaml processor https://github.com/mikefarah/yq
-    eza # A modern replacement for ‘ls’
-    fzf # A command-line fuzzy finder
+    ripgrep
+    jq
+    yq-go
+    eza
+    fzf
 
     # networking tools
-    mtr # A network diagnostic tool
+    mtr
     iperf3
     dnsutils # `dig` + `nslookup`
     ldns # replacement of `dig`, it provide the command `drill`
-    aria2 # A lightweight multi-protocol & multi-source command-line download utility
-    socat # replacement of openbsd-netcat
-    nmap # A utility for network discovery and security auditing
-    ipcalc # it is a calculator for the IPv4/v6 addresses
+    aria2
+    socat
+    nmap
+    ipcalc
 
     # misc
     cowsay
@@ -72,20 +72,19 @@ in
     gnupg
 
     # nix related
-    #
     # it provides the command `nom` works just like `nix`
     # with more details log output
     nix-output-monitor
-    btop # replacement of htop/nmon
-    iotop # io monitoring
-    iftop # network monitoring
+    btop
+    iotop
+    iftop
 
     # system call monitoring
-    strace # system call monitoring
+    strace
     # library call monitoring
     # Tests disabled: demangle.exp fails with the current toolchain
     (ltrace.overrideAttrs { doCheck = false; })
-    lsof # list open files
+    lsof
 
     # system tools
     sysstat

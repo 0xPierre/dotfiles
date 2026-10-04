@@ -1,8 +1,8 @@
 { lib, pkgs, ... }:
 let
-  # strict DNS breaks captive portals: temporarily use the network's own resolver, in plaintext
-  captive-dns = pkgs.writeShellApplication {
-    name = "captive-dns";
+  # escape hatch for captive portals or broken sites: the network's own resolver, in plaintext
+  plain-dns = pkgs.writeShellApplication {
+    name = "plain-dns";
     runtimeInputs = with pkgs; [
       iproute2
       networkmanager
@@ -15,13 +15,18 @@ let
       case "''${1:-}" in
         on)
           read -ra servers <<< "$(nmcli -g IP4.DNS device show "$iface" | tr '|' ' ')"
+          systemctl stop dnscrypt-proxy
           resolvectl dns "$iface" "''${servers[@]}"
           resolvectl domain "$iface" '~.'
-          echo "plaintext DNS on $iface (''${servers[*]}), run 'captive-dns off' once logged in"
+          echo "plaintext DNS on $iface (''${servers[*]}), run 'plain-dns off' to go back to DoH"
           ;;
-        off) resolvectl revert "$iface" ;;
-        *) echo "usage: captive-dns on|off" >&2; exit 1 ;;
+        off)
+          resolvectl revert "$iface"
+          systemctl start dnscrypt-proxy
+          ;;
+        *) echo "usage: plain-dns on|off" >&2; exit 1 ;;
       esac
+      resolvectl flush-caches
     '';
   };
 in
@@ -65,5 +70,5 @@ in
     settings.main.systemd-resolved = false;
   };
 
-  environment.systemPackages = [ captive-dns ];
+  environment.systemPackages = [ plain-dns ];
 }

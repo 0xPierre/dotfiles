@@ -6,12 +6,23 @@
   ...
 }:
 
+let
+  inherit (pkgs.stdenv.hostPlatform) system;
+  # Hyprland comes from its flake's own nixpkgs (kept for the cachix hits), with an older glibc.
+  # It can't load a mesa built against a newer glibc, so the system mesa comes from that same nixpkgs.
+  hyprPkgs = inputs.hyprland.inputs.nixpkgs.legacyPackages.${system};
+in
 {
   config = lib.mkIf config.desktop.hyprland.enable {
     programs.hyprland = {
       enable = true;
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-      portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+      package = inputs.hyprland.packages.${system}.hyprland;
+      portalPackage = inputs.hyprland.packages.${system}.xdg-desktop-portal-hyprland;
+    };
+
+    hardware.graphics = {
+      package = hyprPkgs.mesa;
+      package32 = hyprPkgs.pkgsi686Linux.mesa;
     };
   };
 }

@@ -19,7 +19,6 @@ in
     wayland.systemd.target = "hyprland-session.target";
     programs.vicinae.systemd.target = "hyprland-session.target";
 
-    # Monitor Layouts
     services.kanshi = {
       enable = true;
       systemdTarget = "hyprland-session.target";

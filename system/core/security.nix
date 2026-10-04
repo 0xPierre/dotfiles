@@ -1,6 +1,5 @@
 {
   boot.kernel.sysctl = {
-    # Set Max PID
     "kernel.pid_max" = "1048576"; # 2^20
     # Hide kernel addresses in /proc and other interfaces, even for privileged users
     "kernel.kptr_restrict" = 2;
@@ -18,8 +17,6 @@
     "kernel.panic_on_oops" = "1";
     # Reboot 10s after a panic instead of hanging, so the crash is saved in pstore
     "kernel.panic" = "10";
-    # Disable loading of kernel modules
-    # "kernel.modules_disabled" = 1 N
     # Enable and configure the Yama Linux Security Module"
     "kernel.yama.ptrace_scope" = 1;
     # Harden the JIT compiler for BPF

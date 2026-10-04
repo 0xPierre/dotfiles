@@ -14,7 +14,6 @@ in
     ./shell/zoxide.nix
   ];
 
-  # add environment variables
   home.sessionVariables = {
     # clean up ~
     LESSHISTFILE = "${cache}/less/history";
