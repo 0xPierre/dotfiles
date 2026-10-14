@@ -21,8 +21,7 @@
     "kernel.yama.ptrace_scope" = 1;
     # Harden the JIT compiler for BPF
     "net.core.bpf_jit_harden" = 2;
-    # Disable IP forwarding (no routing between interfaces)
-    "net.ipv4.ip_forward" = "0";
+    # No ip_forward=0: Docker and Incus route their bridges through the host
     # Reject packets with source address 127/8 (loopback network)
     "net.ipv4.conf.all.accept_local" = "0";
     # Disable ICMP redirects (prevents potential traffic redirection)
