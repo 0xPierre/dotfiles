@@ -6,6 +6,7 @@ in
     ./hardware-rog.nix
     ../../system/services/docker.nix
     ../../system/services/incus.nix
+    ../../system/services/virtualbox.nix
     ../../modules/desktop
     ../../modules/hardware/nvidia.nix
     ../../modules/hardware/asus-rog.nix
