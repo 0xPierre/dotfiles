@@ -19,6 +19,7 @@ in
     ../../programs/browsers/zen.nix
     ../../programs/editors/helix
     ../../programs/editors/zed
+    ../../programs/games
     ../../programs/media
     ../../programs/office
     ../../programs/vicinae
@@ -59,6 +60,13 @@ in
     socat
     nmap
     ipcalc
+    wireguard-tools
+    openvpn
+    freerdp
+
+    # dev
+    uv
+    typst
 
     # misc
     cowsay
@@ -92,9 +100,5 @@ in
     ethtool
     pciutils # lspci
     usbutils # lsusb
-
-    uv
-    wireguard-tools
-    typst
   ];
 }
