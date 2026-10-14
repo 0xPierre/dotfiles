@@ -5,6 +5,7 @@ in
   imports = system.laptop ++ [
     ./hardware-rog.nix
     ../../system/services/docker.nix
+    ../../system/services/incus.nix
     ../../modules/desktop
     ../../modules/hardware/nvidia.nix
     ../../modules/hardware/asus-rog.nix
