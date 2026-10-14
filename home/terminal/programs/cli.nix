@@ -8,9 +8,15 @@
     zip
     unzip
     unrar
+    p7zip
+    xz
+    zstd
 
     # misc
     chafa
+    cowsay
+    fastfetch
+    gnupg
     libnotify
     sshfs
 
@@ -19,10 +25,51 @@
     duf
     fd
     file
+    fzf
+    gawk
+    gnused
+    gnutar
     jaq
+    jq
     ripgrep
     ripdrag
+    tree
+    which
     wl-clipboard
+    yq-go
+
+    # networking
+    aria2
+    dnsutils # `dig` + `nslookup`
+    freerdp
+    iperf3
+    ipcalc
+    ldns # replacement of `dig`, it provide the command `drill`
+    mtr
+    nmap
+    openvpn
+    socat
+    wireguard-tools
+
+    # monitoring
+    iftop
+    iotop
+    lsof
+    strace
+    # library call monitoring
+    # Tests disabled: demangle.exp fails with the current toolchain
+    (ltrace.overrideAttrs { doCheck = false; })
+
+    # system
+    ethtool
+    lm_sensors # for `sensors` command
+    pciutils # lspci
+    sysstat
+    usbutils # lsusb
+
+    # dev
+    typst
+    uv
   ];
 
   programs = {
