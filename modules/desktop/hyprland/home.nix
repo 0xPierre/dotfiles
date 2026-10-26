@@ -36,19 +36,19 @@ in
           profile.name = "home";
           profile.outputs = [
             {
-              criteria = "Samsung Electric Company C34H89x H1AK500000";
-              mode = "3440x1440@99.98Hz";
-              position = "0,0";
+              criteria = "Samsung Electric Company C24F390 H4ZKA06115";
+              mode = "1920x1080@60Hz";
+              position = "0,360";
             }
             {
               criteria = "BOE NE173QHM-NZ2 Unknown"; # laptop panel (no EDID serial)
               scale = 1.25;
-              position = "3440,288";
+              position = "1920,288";
             }
             {
-              criteria = "Samsung Electric Company C24F390 H4ZKA06115";
-              mode = "1920x1080@60Hz";
-              position = "5488,360";
+              criteria = "Samsung Electric Company C34H89x H1AK500000";
+              mode = "3440x1440@99.98Hz";
+              position = "3968,0";
             }
           ];
         }

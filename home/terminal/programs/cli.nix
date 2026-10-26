@@ -68,6 +68,7 @@
     usbutils # lsusb
 
     # dev
+    mkcert
     typst
     uv
   ];

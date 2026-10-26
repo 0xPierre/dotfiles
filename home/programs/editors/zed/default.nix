@@ -26,6 +26,7 @@
       "vue"
       "typst"
       "terraform"
+      "astro"
     ];
 
     userSettings =

@@ -29,12 +29,18 @@ in
   desktop.gnome.enable = true;
   desktop.hyprland.enable = true;
 
+  programs.worktrunk = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
   home.packages = with pkgs; [
     gnome-calculator
     gnome-control-center
 
     signal-desktop
 
+    just
     exegol
     claude-code
   ];

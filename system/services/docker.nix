@@ -13,4 +13,9 @@
   environment.systemPackages = with pkgs; [
     docker-sbx
   ];
+
+  users.users.pi = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "docker" ];
+  };
 }
