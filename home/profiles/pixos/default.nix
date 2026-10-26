@@ -13,6 +13,7 @@ let
 in
 {
   imports = [
+    ../../programs/ai/opencode.nix
     ../../programs/browsers/brave.nix
     ../../programs/browsers/chromium.nix
     ../../programs/browsers/firefox.nix
