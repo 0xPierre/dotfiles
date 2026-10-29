@@ -31,6 +31,8 @@
 
     userSettings =
       let
+        vllm = import ../../ai/vllm.nix;
+
         biomeFormatter = {
           formatter.language_server.name = "biome";
           prettier.allowed = false;
@@ -64,6 +66,30 @@
         ensure_final_newline_on_save = true;
 
         terminal.shell.program = "zsh";
+
+        # same vLLM endpoint as opencode; no API key needed
+        language_models.openai_compatible.vLLM = {
+          api_url = vllm.baseURL;
+          available_models = [
+            {
+              name = vllm.model.id;
+              display_name = vllm.model.name;
+              max_tokens = vllm.model.context;
+              max_output_tokens = vllm.model.output;
+              capabilities = {
+                tools = true;
+                images = false;
+                parallel_tool_calls = false;
+                prompt_cache_key = false;
+                chat_completions = true;
+              };
+            }
+          ];
+        };
+        agent.default_model = {
+          provider = "vLLM";
+          model = vllm.model.id;
+        };
 
         languages = {
           Nix.language_servers = [ "nil" ];

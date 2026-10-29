@@ -1,20 +1,19 @@
 { pkgs, lib, ... }:
 
 let
+  vllm = import ./vllm.nix;
+
   settings = {
     provider.vllm = {
       npm = "@ai-sdk/openai-compatible";
       name = "vLLM (local)";
-      options.baseURL = "http://100.99.114.73:18020/v1";
-      models."qwen3.8-27b" = {
-        name = "Qwen3.8 27B";
-        limit = {
-          context = 150000;
-          output = 16384;
-        };
+      options.baseURL = vllm.baseURL;
+      models.${vllm.model.id} = {
+        inherit (vllm.model) name;
+        limit = { inherit (vllm.model) context output; };
       };
     };
-    model = "vllm/qwen3.8-27b";
+    model = "vllm/${vllm.model.id}";
   };
 
   # Sandboxes can't see ~/.config (nor its /nix/store symlinks), so the same
