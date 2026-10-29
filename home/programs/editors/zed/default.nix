@@ -3,6 +3,17 @@
   programs.zed-editor = {
     enable = true;
 
+    # Zed only enables an OpenAI-compatible provider once it has a key, read from
+    # <PROVIDER_ID>_API_KEY. vLLM doesn't check it, so pass a placeholder.
+    package = pkgs.symlinkJoin {
+      inherit (pkgs.zed-editor) name meta;
+      paths = [ pkgs.zed-editor ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/${pkgs.zed-editor.meta.mainProgram} --set VLLM_API_KEY none
+      '';
+    };
+
     # made available on Zed's PATH through a wrapper
     extraPackages = with pkgs; [
       nil # nix language server
@@ -67,8 +78,8 @@
 
         terminal.shell.program = "zsh";
 
-        # same vLLM endpoint as opencode; no API key needed
-        language_models.openai_compatible.vLLM = {
+        # same vLLM endpoint as opencode; its key comes from the package wrapper above
+        language_models.openai_compatible.vllm = {
           api_url = vllm.baseURL;
           available_models = [
             {
@@ -87,7 +98,7 @@
           ];
         };
         agent.default_model = {
-          provider = "vLLM";
+          provider = "vllm";
           model = vllm.model.id;
         };
 
