@@ -59,7 +59,7 @@
 
         autosave.after_delay.milliseconds = 1000;
         format_on_save = "on";
-        relative_line_numbers = true;
+        relative_line_numbers = false;
         restore_on_startup = "last_session";
         soft_wrap = "editor_width";
         remove_trailing_whitespace_on_save = true;
