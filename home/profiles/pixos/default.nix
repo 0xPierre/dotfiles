@@ -20,6 +20,7 @@ in
     ../../programs/browsers/zen.nix
     ../../programs/editors/helix
     ../../programs/editors/zed
+    ../../programs/editors/vscode
     ../../programs/games
     ../../programs/media
     ../../programs/office

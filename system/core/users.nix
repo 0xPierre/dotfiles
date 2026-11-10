@@ -9,6 +9,7 @@
       "networkmanager"
       "video"
       "wheel"
+      "dialout"
     ];
   };
 

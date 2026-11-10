@@ -101,6 +101,8 @@
           provider = "vllm";
           model = vllm.model.id;
         };
+        agent.commit_message_instructions =
+          "Use the Conventional Commits format: <type>(<scope>): <description>.";
 
         languages = {
           Nix.language_servers = [ "nil" ];
@@ -166,6 +168,12 @@
         context = "Workspace";
         bindings = {
           "ctrl-shift-t" = "workspace::NewTerminal";
+        };
+      }
+      {
+        context = "Editor";
+        bindings = {
+          "ctrl-d" = "editor::DuplicateLineDown";
         };
       }
     ];
