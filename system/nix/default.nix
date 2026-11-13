@@ -1,5 +1,16 @@
 {
   nixpkgs.config.allowUnfree = true;
+  # geopandas 1.1.4 test suite fails on python3.14 (pyogrio/pyarrow), it's pulled in by exegol
+  # TODO: drop once fixed upstream in nixpkgs
+  nixpkgs.overlays = [
+    (final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (pyfinal: pyprev: {
+          geopandas = pyprev.geopandas.overridePythonAttrs { doCheck = false; };
+        })
+      ];
+    })
+  ];
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
