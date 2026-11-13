@@ -69,6 +69,8 @@
 
     # dev
     mkcert
+    nodejs_22
+    pnpm
     typst
     uv
   ];
