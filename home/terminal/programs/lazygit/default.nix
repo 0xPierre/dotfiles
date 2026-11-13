@@ -24,6 +24,7 @@
           showRandomTip = false;
 
           theme = {
+            authorColors."*" = mocha.lavender;
             activeBorderColor = [
               mocha.blue
               "bold"
@@ -40,8 +41,6 @@
             unstagedChangesColor = [ mocha.red ];
             defaultFgColor = [ mocha.text ];
           };
-
-          authorColors."*" = mocha.lavender;
         };
       };
     };
