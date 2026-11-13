@@ -18,6 +18,7 @@ in
     ../../programs/browsers/chromium.nix
     ../../programs/browsers/firefox.nix
     ../../programs/browsers/zen.nix
+    ../../programs/craft
     ../../programs/editors/helix
     ../../programs/editors/zed
     ../../programs/editors/vscode
