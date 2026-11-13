@@ -46,5 +46,6 @@ in
     just
     exegol
     claude-code
+    talosctl
   ];
 }
