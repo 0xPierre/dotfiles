@@ -89,7 +89,9 @@ let
         ${lib.concatMapStringsSep "\n        " (d: ''--bind "$HOME/${d}" "$HOME/${d}"'') sharedDirs}
         --setenv HOME "$HOME"
         --setenv USER "$USER"
-        --setenv PATH /run/current-system/sw/bin
+        # File dialogs: with no D-Bus (so no portal), rfd falls back to zenity,
+        # which runs inside the sandbox and only sees what the app sees.
+        --setenv PATH ${pkgs.zenity}/bin:/run/current-system/sw/bin
         --setenv XDG_RUNTIME_DIR "$runtime"
         --setenv XDG_SESSION_TYPE wayland
       )
@@ -109,7 +111,7 @@ let
       args+=(--ro-bind "$wl" "$runtime/wayland-0" --setenv WAYLAND_DISPLAY wayland-0)
 
       for var in LANG LC_ALL LC_CTYPE LC_NUMERIC LC_TIME LC_MONETARY LC_PAPER LC_MEASUREMENT \
-                 TZ XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE; do
+                 TZ XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE GTK_THEME; do
         [ -n "''${!var:-}" ] && args+=(--setenv "$var" "''${!var}")
       done
 
