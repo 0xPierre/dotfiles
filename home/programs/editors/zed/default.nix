@@ -38,6 +38,7 @@
       "typst"
       "terraform"
       "astro"
+      "svelte"
     ];
 
     userSettings =

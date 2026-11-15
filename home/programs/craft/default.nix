@@ -20,6 +20,10 @@
 
 let
   apps = {
+    deckcraft = {
+      version = "0.18.1";
+      hash = "sha256-aN+fBA0/bEzkqQSq3sYzlh+hmSSPChqjZvpkWXrgmGc=";
+    };
     gridcraft = {
       version = "0.19.1";
       hash = "sha256-WxzhCtbHotOJJJ39JZAQAUqF/OGqQsYn/EzaVxZx4iE=";
