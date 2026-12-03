@@ -69,7 +69,7 @@
           dark = "Catppuccin Mocha";
         };
 
-        autosave.after_delay.milliseconds = 1000;
+        autosave = "off";
         format_on_save = "on";
         relative_line_numbers = false;
         restore_on_startup = "last_session";
@@ -132,8 +132,11 @@
             biomeFormatter
             // biomeCodeActions
             // {
+              # vue-language-server 3 delegates the <script> part (types, completion,
+              # go-to-definition) to a TS server; without vtsls it gets null replies
               language_servers = [
                 "vue-language-server"
+                "vtsls"
                 "biome"
                 "..."
               ];

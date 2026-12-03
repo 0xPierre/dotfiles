@@ -13,12 +13,14 @@ let
 in
 {
   imports = [
+    ../../programs/ai/hex.nix
     ../../programs/ai/opencode.nix
     ../../programs/browsers/brave.nix
     ../../programs/browsers/chromium.nix
     ../../programs/browsers/firefox.nix
     ../../programs/browsers/zen.nix
     ../../programs/craft
+    ../../programs/editors/druk
     ../../programs/editors/helix
     ../../programs/editors/zed
     ../../programs/editors/vscode
