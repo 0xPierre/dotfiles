@@ -13,7 +13,5 @@
     "api.agent.local"
     "web.agent.local"
     "local.test"
-    "cloud.goubaud.com"
-    "appwrite.goubaud.com"
   ];
 }

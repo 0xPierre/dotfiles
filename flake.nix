@@ -40,6 +40,13 @@
       url = "github:NotAShelf/tailray";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # No binary cache: Hex compiles from source (~25 min). Its own nixpkgs
+    # pin, so a nixpkgs bump here doesn't recompile it; only updating `hex` does.
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =

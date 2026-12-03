@@ -31,16 +31,16 @@ let
   };
 in
 {
-  # DoH to Quad9, resolved forwards everything here
+  # DoH to NextDNS (anonymous, unfiltered endpoint), resolved forwards everything here
   services.dnscrypt-proxy = {
     enable = true;
     settings = {
       listen_addresses = [ "127.0.0.1:53" ];
-      server_names = [ "quad9-doh-ip4-port443-filter-pri" ];
+      server_names = [ "nextdns" ];
       # only used to fetch the signed resolver list, the stamp already carries the IP
       bootstrap_resolvers = [
-        "9.9.9.9:53"
-        "149.112.112.112:53"
+        "45.90.28.0:53"
+        "45.90.30.0:53"
       ];
       # resolved caches already, upstream example pins records for at least 40 min
       cache = false;
@@ -55,7 +55,7 @@ in
       Domains = [ "~." ];
       # no plaintext compiled-in fallback servers
       FallbackDNS = [ ];
-      # Quad9 validates upstream, local validation breaks on some domains
+      # NextDNS validates upstream, local validation breaks on some domains
       DNSSEC = false;
       LLMNR = false;
       # avahi owns mDNS
