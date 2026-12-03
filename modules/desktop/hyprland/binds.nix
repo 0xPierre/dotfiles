@@ -59,6 +59,9 @@ in
       # apps
       (bind "SUPER + Return" (exec terminal))
       (bind "SUPER + space" (exec "vicinae toggle"))
+      # Hex dictation (hold to record, release to paste). Hyprland ignores the
+      # key set in Hex: it only forwards this global shortcut.
+      (bind "SUPER + M" ''hl.dsp.global("anomaly.hex:dictation")'')
 
       # noctalia
       (bind "SUPER + N" (noctalia "panel-toggle control-center"))
