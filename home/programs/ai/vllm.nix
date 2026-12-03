@@ -5,6 +5,6 @@
     id = "qwen3.8-27b";
     name = "Qwen3.8 27B";
     context = 150000;
-    output = 16384;
+    output = 32768;
   };
 }

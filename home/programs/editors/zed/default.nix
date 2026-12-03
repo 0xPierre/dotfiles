@@ -10,7 +10,9 @@
       paths = [ pkgs.zed-editor ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
-        wrapProgram $out/bin/${pkgs.zed-editor.meta.mainProgram} --set VLLM_API_KEY none
+        wrapProgram $out/bin/${pkgs.zed-editor.meta.mainProgram} \
+          --set VLLM_API_KEY none \
+          --set LITELLM_API_KEY ${(import ../../ai/litellm.nix).apiKey}
       '';
     };
 
@@ -44,6 +46,14 @@
     userSettings =
       let
         vllm = import ../../ai/vllm.nix;
+        litellm = import ../../ai/litellm.nix;
+        modelCapabilities = {
+          tools = true;
+          images = false;
+          parallel_tool_calls = false;
+          prompt_cache_key = false;
+          chat_completions = true;
+        };
 
         biomeFormatter = {
           formatter.language_server.name = "biome";
@@ -88,15 +98,20 @@
               display_name = vllm.model.name;
               max_tokens = vllm.model.context;
               max_output_tokens = vllm.model.output;
-              capabilities = {
-                tools = true;
-                images = false;
-                parallel_tool_calls = false;
-                prompt_cache_key = false;
-                chat_completions = true;
-              };
+              capabilities = modelCapabilities;
             }
           ];
+        };
+        # LiteLLM proxy on the same host; its key comes from the package wrapper above
+        language_models.openai_compatible.litellm = {
+          api_url = litellm.baseURL;
+          available_models = map (m: {
+            name = m.id;
+            display_name = m.name;
+            max_tokens = m.context;
+            max_output_tokens = m.output;
+            capabilities = modelCapabilities;
+          }) litellm.models;
         };
         agent.default_model = {
           provider = "vllm";
