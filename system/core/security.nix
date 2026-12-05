@@ -65,16 +65,17 @@
     "net.ipv6.conf.all.accept_source_route" = 0;
     # Not adding rp_filter here because tailscale routing features to client is already doing it
   };
-  # From securix
+  # From securix, minus the Intel-only ones: l1tf, mds (not affected on this
+  # Ryzen) and pti=on, which forces Page Table Isolation even though the CPU
+  # isn't vulnerable to Meltdown, slowing every syscall for nothing.
+  # The kernel applies the right mitigations by itself: see
+  # /sys/devices/system/cpu/vulnerabilities/
   boot.kernelParams = [
-    "l1tf=full,force" # Enable full mitigation for L1 Terminal Fault (L1TF), including disabling SMT
     "page_poison=on" # Enable poisoning of freed pages to detect leaks
-    "pti=on" # Force use of Page Table Isolation (PTI) for Meltdown vulnerability
     "slab_nomerge=yes" # Disable slab cache merging to complicate heap overflow attacks
     "slub_debug=FZP" # Enable slab cache debugging with specific tests
     "spec_store_bypass_disable=seccomp" # Use seccomp mitigation for Spectre v4
     "spectre_v2=on" # Force Spectre v2 mitigation
-    "mds=full,nosmt" # Enable full mitigation for MDS and disable SMT (requires microcode update)
     "mce=0" # Force kernel panic on uncorrected Machine Check exceptions
     "page_alloc.shuffle=1" # Enable page allocator randomization
     "rng_core.default_quality=500" # Set HWRNG quality for TPM-based CSPRNG initialization
