@@ -15,6 +15,7 @@ in
   imports = [
     ../../programs/ai/hex.nix
     ../../programs/ai/opencode.nix
+    ../../programs/ai/pi.nix
     ../../programs/browsers/brave.nix
     ../../programs/browsers/chromium.nix
     ../../programs/browsers/firefox.nix
@@ -24,7 +25,6 @@ in
     ../../programs/editors/helix
     ../../programs/editors/zed
     ../../programs/editors/vscode
-    ../../programs/games
     ../../programs/media
     ../../programs/office
     ../../programs/vicinae

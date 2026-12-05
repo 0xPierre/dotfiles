@@ -9,6 +9,11 @@
           geopandas = pyprev.geopandas.overridePythonAttrs { doCheck = false; };
         })
       ];
+      # exegol 6.0.2 pins gitpython~=3.1.43 but nixpkgs ships 3.2.x
+      # TODO: drop once exegol relaxes the pin upstream
+      exegol = prev.exegol.overridePythonAttrs (old: {
+        pythonRelaxDeps = (old.pythonRelaxDeps or []) ++ ["gitpython"];
+      });
     })
   ];
   nix.settings.experimental-features = [

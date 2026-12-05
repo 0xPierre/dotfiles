@@ -13,5 +13,10 @@
     "api.agent.local"
     "web.agent.local"
     "local.test"
+    "oui.agenty"
+  ];
+  networking.hosts."100.99.114.73" = [
+    "oui.agenty.ts"
+    "gateway.agenty.ts"
   ];
 }

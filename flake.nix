@@ -4,9 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # brave was removed from nixpkgs; pinned to a known-good revision that still has it
-    nixpkgs-brave.url = "github:NixOS/nixpkgs/e554fab72f81915600f3f449b786fd9af40439a5";
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

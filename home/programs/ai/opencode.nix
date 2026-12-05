@@ -5,15 +5,15 @@ let
   litellm = import ./litellm.nix;
 
   settings = {
-    provider.vllm = {
-      npm = "@ai-sdk/openai-compatible";
-      name = "vLLM (local)";
-      options.baseURL = vllm.baseURL;
-      models.${vllm.model.id} = {
-        inherit (vllm.model) name;
-        limit = { inherit (vllm.model) context output; };
-      };
-    };
+    #provider.vllm = {
+    #  npm = "@ai-sdk/openai-compatible";
+    #  name = "vLLM (local)";
+    #  options.baseURL = vllm.baseURL;
+    #  models.${vllm.model.id} = {
+    #    inherit (vllm.model) name;
+    #    limit = { inherit (vllm.model) context output; };
+    #  };
+    #};
     provider.litellm = {
       npm = "@ai-sdk/openai-compatible";
       name = "LiteLLM (local)";
