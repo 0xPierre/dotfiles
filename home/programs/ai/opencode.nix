@@ -28,7 +28,7 @@ let
         }) litellm.models
       );
     };
-    model = "vllm/${vllm.model.id}";
+    model = "litellm/${(builtins.head litellm.models).id}";
   };
 
   # Sandboxes can't see ~/.config (nor its /nix/store symlinks), so the same
