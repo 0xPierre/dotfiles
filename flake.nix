@@ -57,8 +57,6 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      homeImports = import ./home/profiles;
-
       # Shared with every NixOS and home-manager module
       args = {
         inherit self inputs;
@@ -66,6 +64,27 @@
         palette = import ./modules/palette.nix;
         tailnet = import ./modules/tailnet.nix;
       };
+
+      # A machine is hosts/<name>/default.nix (NixOS) + hosts/<name>/home.nix
+      # (home-manager), each picking roles from system/default.nix and home/roles.nix.
+      mkHost =
+        name:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = args;
+          modules = [
+            ./hosts/${name}
+            home-manager.nixosModules.home-manager
+            {
+              networking.hostName = name;
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = args;
+                users.${args.user}.imports = [ ./hosts/${name}/home.nix ];
+              };
+            }
+          ];
+        };
     in
     {
       formatter.${system} = pkgs.nixfmt-tree;
@@ -89,18 +108,8 @@
 
       devShells.${system} = import ./devshells { inherit pkgs; };
 
-      nixosConfigurations.pixos = nixpkgs.lib.nixosSystem {
-        specialArgs = args;
-        modules = [
-          ./hosts/pixos
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = args;
-            home-manager.users.${args.user}.imports = homeImports."pi@pixos";
-          }
-        ];
+      nixosConfigurations = {
+        pixos = mkHost "pixos";
       };
     };
 }

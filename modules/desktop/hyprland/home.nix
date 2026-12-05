@@ -12,47 +12,18 @@ in
     ./settings.nix
     ./binds.nix
     ./noctalia
+    ./vicinae.nix
   ];
 
   config = lib.mkIf config.desktop.hyprland.enable {
     # Start Wayland services with Hyprland only, not in GNOME
     wayland.systemd.target = "hyprland-session.target";
-    programs.vicinae.systemd.target = "hyprland-session.target";
 
+    # Monitor layouts are per machine: hosts/<name>/home.nix sets
+    # services.kanshi.settings, kanshi runs only when it has some.
     services.kanshi = {
-      enable = true;
+      enable = config.services.kanshi.settings != [ ];
       systemdTarget = "hyprland-session.target";
-      settings = [
-        {
-          profile.name = "laptop";
-          profile.outputs = [
-            {
-              criteria = "BOE NE173QHM-NZ2 Unknown"; # laptop panel (no EDID serial)
-              scale = 1.25;
-            }
-          ];
-        }
-        {
-          profile.name = "home";
-          profile.outputs = [
-            {
-              criteria = "Samsung Electric Company C24F390 H4ZKA06115";
-              mode = "1920x1080@60Hz";
-              position = "0,360";
-            }
-            {
-              criteria = "BOE NE173QHM-NZ2 Unknown"; # laptop panel (no EDID serial)
-              scale = 1.25;
-              position = "1920,288";
-            }
-            {
-              criteria = "Samsung Electric Company C34H89x H1AK500000";
-              mode = "3440x1440@99.98Hz";
-              position = "3968,0";
-            }
-          ];
-        }
-      ];
     };
 
     wayland.windowManager.hyprland = {
@@ -61,7 +32,7 @@ in
       portalPackage = null;
 
       # A config reload resets monitor positions, so hand them back to kanshi.
-      settings.on = {
+      settings.on = lib.mkIf config.services.kanshi.enable {
         _args = [
           "config.reloaded"
           (lua ''

@@ -1,19 +1,18 @@
+# ASUS ROG Strix G713PI: Ryzen 9 7845HX + RTX 4070 laptop
 let
   system = import ../../system;
 in
 {
-  imports = system.laptop ++ [
-    ./hardware-rog.nix
-    ../../system/services/docker.nix
-    ../../system/services/incus.nix
-    ../../system/services/virtualbox.nix
-    ../../modules/desktop
-    ../../modules/hardware/nvidia.nix
-    ../../modules/hardware/asus-rog.nix
-    ../../modules/hardware/sdr.nix
-  ];
-
-  networking.hostName = "pixos";
+  imports =
+    system.laptop
+    ++ system.virtualisation
+    ++ [
+      ./hardware-rog.nix
+      ./quirks.nix
+      ../../modules/hardware/nvidia.nix
+      ../../modules/hardware/asus-rog.nix
+      ../../modules/hardware/sdr.nix
+    ];
 
   # * GPU
   hardware.nvidia.prime = {

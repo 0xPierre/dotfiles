@@ -1,8 +1,16 @@
-{ inputs, pkgs, ... }:
+# Vicinae launcher, opened with SUPER + space (./binds.nix)
 {
-  programs.vicinae = {
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+{
+  config.programs.vicinae = lib.mkIf config.desktop.hyprland.enable {
     enable = true;
     systemd.enable = true;
+    systemd.target = "hyprland-session.target";
 
     settings = {
       # Must stay false: it forces on_demand keyboard interactivity, and Hyprland then

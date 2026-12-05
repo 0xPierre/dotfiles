@@ -92,21 +92,14 @@ in
               action = "screen_off";
               enabled = true;
             };
-            # TEMPORARY(Not so temporary for the moment): disabled, suspend hard-kills this machine. s2idle wedges
-            # the SMU (AZAL._PS3 -> ALIB -> AE_AML_LOOP_TIMEOUT, then amd_pmc
-            # "suspend failed: -110"), see system/services/power.nix.
-            # Re-enable once a suspend survives on this firmware.
+            # A host whose suspend is broken turns it off in its home.nix
             suspend = {
               timeout = 900;
               action = "lock_and_suspend";
-              enabled = false;
+              enabled = lib.mkDefault true;
             };
           };
         };
-
-        # In hybrid MUX mode the panel hangs off the iGPU, so the backlight device
-        # is amdgpu's, not nvidia_0. Left to Noctalia's own detection.
-        brightness.monitor.eDP-1.backend = "backlight";
 
         notification.layer = "overlay";
 

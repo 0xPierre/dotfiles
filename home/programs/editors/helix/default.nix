@@ -1,17 +1,8 @@
+# Helix with its editor settings, part of the `base` role. Language servers and
+# formatters are in ./languages.nix (role `dev`), they weigh a few GB.
 {
-  pkgs,
-  ...
-}:
-{
-  imports = [ ./languages.nix ];
-
   programs.helix = {
     enable = true;
-    extraPackages = with pkgs; [
-      markdown-oxide
-      shellcheck
-      vscode-langservers-extracted
-    ];
 
     settings = {
       theme = "catppuccin_mocha";

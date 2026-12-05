@@ -5,6 +5,12 @@
   ...
 }:
 {
+  programs.helix.extraPackages = with pkgs; [
+    markdown-oxide
+    shellcheck
+    vscode-langservers-extracted
+  ];
+
   programs.helix.languages = {
     language =
       let

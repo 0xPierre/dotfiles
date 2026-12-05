@@ -32,24 +32,14 @@
     jaq
     jq
     ripgrep
-    ripdrag
     tree
     which
-    wl-clipboard
     yq-go
 
-    # networking
-    aria2
+    # networking basics, the rest is in home/programs/network
     dnsutils # `dig` + `nslookup`
-    freerdp
-    iperf3
-    ipcalc
     ldns # replacement of `dig`, it provide the command `drill`
     mtr
-    nmap
-    openvpn
-    socat
-    wireguard-tools
 
     # monitoring
     iftop
@@ -66,13 +56,6 @@
     pciutils # lspci
     sysstat
     usbutils # lsusb
-
-    # dev
-    mkcert
-    nodejs_22
-    pnpm
-    typst
-    uv
   ];
 
   programs = {

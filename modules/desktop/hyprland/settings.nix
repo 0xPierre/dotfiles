@@ -108,18 +108,6 @@ in
         };
       };
 
-      # Fallback when no kanshi profile matches the connected outputs
-      monitor = {
-        _args = [
-          {
-            output = "desc:BOE NE173QHM-NZ2";
-            mode = "preferred";
-            position = "auto";
-            scale = 1.25;
-          }
-        ];
-      };
-
       gesture = {
         _args = [
           {
