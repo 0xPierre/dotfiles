@@ -7,7 +7,7 @@ let
   # - {rx,tx}_streamer::get_stream_info() became pure virtual (SoapyUHD#78)
   # - UHD forgot to install uhd/utils/log_add_impl.hpp, which log_add.hpp includes
   sdrPkgs = pkgs.extend (
-    final: prev: {
+    _final: prev: {
       soapyuhd = prev.soapyuhd.overrideAttrs (old: {
         patches = (old.patches or [ ]) ++ [
           (prev.fetchpatch {

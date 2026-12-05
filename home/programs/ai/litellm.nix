@@ -1,7 +1,10 @@
 # Self-hosted LiteLLM proxy shared by opencode, Zed, pi and omp (plain data, not a module).
 # Fronts Qwen4-35B-A3B on llama.cpp (agenty, 196k context shared by 2 slots) with thinking on/off variants.
+let
+  tailnet = import ../../../modules/tailnet.nix;
+in
 {
-  baseURL = "http://100.99.114.73:4000/v1";
+  baseURL = "http://${tailnet.agenty}:4000/v1";
   apiKey = "REDACTED";
   models = [
     {

@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   programs.lazygit =
     let
       # https://github.com/catppuccin/lazygit - themes-mergable/mocha/blue.yml

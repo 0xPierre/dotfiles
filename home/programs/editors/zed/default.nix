@@ -4,14 +4,13 @@
     enable = true;
 
     # Zed only enables an OpenAI-compatible provider once it has a key, read from
-    # <PROVIDER_ID>_API_KEY. vLLM doesn't check it, so pass a placeholder.
+    # <PROVIDER_ID>_API_KEY.
     package = pkgs.symlinkJoin {
       inherit (pkgs.zed-editor) name meta;
       paths = [ pkgs.zed-editor ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/${pkgs.zed-editor.meta.mainProgram} \
-          --set VLLM_API_KEY none \
           --set LITELLM_API_KEY ${(import ../../ai/litellm.nix).apiKey}
       '';
     };
@@ -45,7 +44,6 @@
 
     userSettings =
       let
-        vllm = import ../../ai/vllm.nix;
         litellm = import ../../ai/litellm.nix;
         modelCapabilities = {
           tools = true;
@@ -89,20 +87,7 @@
 
         terminal.shell.program = "zsh";
 
-        # same vLLM endpoint as opencode; its key comes from the package wrapper above
-        language_models.openai_compatible.vllm = {
-          api_url = vllm.baseURL;
-          available_models = [
-            {
-              name = vllm.model.id;
-              display_name = vllm.model.name;
-              max_tokens = vllm.model.context;
-              max_output_tokens = vllm.model.output;
-              capabilities = modelCapabilities;
-            }
-          ];
-        };
-        # LiteLLM proxy on the same host; its key comes from the package wrapper above
+        # same LiteLLM proxy as opencode and pi; its key comes from the package wrapper above
         language_models.openai_compatible.litellm = {
           api_url = litellm.baseURL;
           available_models = map (m: {
@@ -114,11 +99,10 @@
           }) litellm.models;
         };
         agent.default_model = {
-          provider = "vllm";
-          model = vllm.model.id;
+          provider = "litellm";
+          model = (builtins.head litellm.models).id;
         };
-        agent.commit_message_instructions =
-          "Use the Conventional Commits format: <type>(<scope>): <description>.";
+        agent.commit_message_instructions = "Use the Conventional Commits format: <type>(<scope>): <description>.";
 
         languages = {
           Nix.language_servers = [ "nil" ];

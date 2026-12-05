@@ -1,3 +1,5 @@
+{ tailnet, ... }:
+
 {
   imports = [
     ./avahi.nix
@@ -15,7 +17,7 @@
     "local.test"
     "oui.agenty"
   ];
-  networking.hosts."100.99.114.73" = [
+  networking.hosts.${tailnet.agenty} = [
     "oui.agenty.ts"
     "gateway.agenty.ts"
   ];

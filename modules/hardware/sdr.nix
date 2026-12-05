@@ -1,10 +1,10 @@
-{ ... }:
+{ user, ... }:
 
 {
   hardware.bladeRF.enable = true;
   hardware.rtl-sdr.enable = true;
 
-  users.users."pi".extraGroups = [
+  users.users.${user}.extraGroups = [
     "bladerf"
     "plugdev"
   ];

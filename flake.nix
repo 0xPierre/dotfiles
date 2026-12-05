@@ -2,10 +2,11 @@
   description = "Pix's Fleet";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    # Must match the nixpkgs release above
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -56,28 +57,48 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      homeImports = import "${self}/home/profiles";
+      homeImports = import ./home/profiles;
+
+      # Shared with every NixOS and home-manager module
+      args = {
+        inherit self inputs;
+        user = "pi";
+        palette = import ./modules/palette.nix;
+        tailnet = import ./modules/tailnet.nix;
+      };
     in
     {
-      modules.theme = ./modules/theme.nix;
+      formatter.${system} = pkgs.nixfmt-tree;
+
+      checks.${system}.lint =
+        pkgs.runCommand "lint"
+          {
+            nativeBuildInputs = with pkgs; [
+              deadnix
+              nixfmt
+              statix
+            ];
+          }
+          ''
+            cd ${self}
+            deadnix --fail .
+            statix check .
+            nixfmt --check $(find . -name '*.nix')
+            touch $out
+          '';
 
       devShells.${system} = import ./devshells { inherit pkgs; };
 
       nixosConfigurations.pixos = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit self inputs; };
+        specialArgs = args;
         modules = [
           ./hosts/pixos
           home-manager.nixosModules.home-manager
           {
-
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-
-            home-manager.extraSpecialArgs = {
-              inherit self inputs;
-            };
-            home-manager.users.pi.imports = homeImports."pi@pixos";
+            home-manager.extraSpecialArgs = args;
+            home-manager.users.${args.user}.imports = homeImports."pi@pixos";
           }
         ];
       };

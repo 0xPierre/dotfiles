@@ -1,10 +1,10 @@
-{ ... }:
+{ palette, ... }:
 {
   programs.kitty = {
     enable = true;
 
     font = {
-      name = "JetBrainsMono Nerd Font";
+      name = palette.font;
       size = 10.5;
     };
 

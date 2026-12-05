@@ -37,6 +37,6 @@
   services.switcherooControl.enable = true;
 
   environment.systemPackages = with pkgs; [
-    nvtop
+    nvtopPackages.nvidia
   ];
 }

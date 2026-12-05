@@ -1,7 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, user, ... }:
 
 {
-  users.users."pi" = {
+  users.users.${user} = {
     isNormalUser = true;
     description = "Pierre";
     shell = pkgs.zsh;

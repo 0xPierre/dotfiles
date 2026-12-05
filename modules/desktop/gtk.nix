@@ -4,12 +4,13 @@
   config,
   lib,
   pkgs,
+  palette,
   ...
 }:
 
 let
   cfg = config.desktop;
-  p = import ../palette.nix;
+  p = palette;
 
   # libadwaita / adw-gtk3 named colors, recolored to Catppuccin Mocha
   css = ''

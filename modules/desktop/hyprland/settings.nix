@@ -1,11 +1,12 @@
 {
   config,
   lib,
+  palette,
   ...
 }:
 
 let
-  p = import ../../palette.nix;
+  p = palette;
   rgba = hex: alpha: "rgba(${hex}${alpha})";
 
   curve = name: points: {

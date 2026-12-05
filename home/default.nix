@@ -1,19 +1,13 @@
-{
-  self,
-  inputs,
-  ...
-}:
+{ inputs, user, ... }:
 {
   imports = [
-    ./specialisations.nix
     ./terminal
     inputs.nix-index-db.homeModules.nix-index
-    self.modules.theme
   ];
 
   home = {
-    username = "pi";
-    homeDirectory = "/home/pi";
+    username = user;
+    homeDirectory = "/home/${user}";
     stateVersion = "26.11";
   };
 }

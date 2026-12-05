@@ -6,12 +6,10 @@
   config,
   lib,
   pkgs,
+  palette,
   ...
 }:
 
-let
-  wallpaper = ../../../assets/images/wallpaper.jpg;
-in
 {
   config = lib.mkIf config.desktop.gnome.enable {
     programs.gnome-shell = {
@@ -29,14 +27,14 @@ in
         ];
       };
       "org/gnome/desktop/background" = {
-        picture-uri = "file://${wallpaper}";
-        picture-uri-dark = "file://${wallpaper}";
+        picture-uri = "file://${palette.wallpaper}";
+        picture-uri-dark = "file://${palette.wallpaper}";
         picture-options = "zoom";
       };
 
       # color-scheme, cursor and themes are set by modules/desktop/gtk.nix
       "org/gnome/desktop/interface" = {
-        monospace-font-name = "JetBrainsMono Nerd Font 11";
+        monospace-font-name = "${palette.font} 11";
       };
 
       # TEMPORARY: never let GNOME suspend, it hard-kills this machine

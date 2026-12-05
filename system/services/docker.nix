@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, user, ... }:
 
 {
   virtualisation.docker = {
@@ -14,8 +14,5 @@
     docker-sbx
   ];
 
-  users.users.pi = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "docker" ];
-  };
+  users.users.${user}.extraGroups = [ "docker" ];
 }

@@ -8,11 +8,12 @@
   lib,
   pkgs,
   inputs,
+  palette,
   ...
 }:
 
 let
-  p = import ../../../palette.nix;
+  p = palette;
   brightnessctl = lib.getExe pkgs.brightnessctl;
 in
 {

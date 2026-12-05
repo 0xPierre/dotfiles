@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  palette,
   ...
 }:
 {
@@ -14,7 +15,7 @@
       in
       {
         main = {
-          font = "JetBrains Mono Nerd Font:size=10";
+          font = "${palette.font}:size=10";
           horizontal-letter-offset = 0;
           vertical-letter-offset = 0;
           pad = "4x4 center";
@@ -46,33 +47,33 @@
         };
 
         # Catppuccin Mocha (https://github.com/catppuccin/foot)
-        colors-dark = {
+        colors-dark = with palette; {
           inherit alpha blur;
-          cursor = "11111b f5e0dc";
-          foreground = "cdd6f4";
-          background = "1e1e2e";
-          regular0 = "45475a"; # black
-          regular1 = "f38ba8"; # red
-          regular2 = "a6e3a1"; # green
-          regular3 = "f9e2af"; # yellow
-          regular4 = "89b4fa"; # blue
-          regular5 = "f5c2e7"; # magenta
-          regular6 = "94e2d5"; # cyan
-          regular7 = "bac2de"; # white
-          bright0 = "585b70"; # bright black
-          bright1 = "f38ba8"; # bright red
-          bright2 = "a6e3a1"; # bright green
-          bright3 = "f9e2af"; # bright yellow
-          bright4 = "89b4fa"; # bright blue
-          bright5 = "f5c2e7"; # bright magenta
-          bright6 = "94e2d5"; # bright cyan
-          bright7 = "a6adc8"; # bright white
-          selection-foreground = "cdd6f4";
+          cursor = "${crust} ${rosewater}";
+          foreground = text;
+          background = base;
+          regular0 = surface1; # black
+          regular1 = red;
+          regular2 = green;
+          regular3 = yellow;
+          regular4 = blue;
+          regular5 = pink; # magenta
+          regular6 = teal; # cyan
+          regular7 = subtext1; # white
+          bright0 = surface2; # bright black
+          bright1 = red;
+          bright2 = green;
+          bright3 = yellow;
+          bright4 = blue;
+          bright5 = pink;
+          bright6 = teal;
+          bright7 = subtext0; # bright white
+          selection-foreground = text;
           selection-background = "414356";
-          urls = "89b4fa";
+          urls = blue;
         };
 
-        # Catppuccin Latte
+        # Catppuccin Latte (not in the palette, which is Mocha only)
         colors-light = {
           inherit alpha blur;
           cursor = "eff1f5 dc8a78";

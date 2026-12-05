@@ -39,8 +39,14 @@ stdenv.mkDerivation {
     };
   };
 
-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-  buildInputs = [ stdenv.cc.cc.lib alsa-lib ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    makeWrapper
+  ];
+  buildInputs = [
+    stdenv.cc.cc.lib
+    alsa-lib
+  ];
   runtimeDependencies = [
     dbus
     libGL
@@ -75,7 +81,10 @@ stdenv.mkDerivation {
 
   meta = {
     homepage = "https://github.com/storytold/${pname}";
-    license = with lib.licenses; [ mit asl20 ];
+    license = with lib.licenses; [
+      mit
+      asl20
+    ];
     mainProgram = pname;
     platforms = [ "x86_64-linux" ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];

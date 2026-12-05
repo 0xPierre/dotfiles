@@ -1,0 +1,2 @@
+# Dotted keys (`boot.x = ...; boot.y = ...;`) are the style of this repo
+disabled = [ "repeated_keys" ]

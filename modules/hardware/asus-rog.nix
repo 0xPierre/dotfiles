@@ -1,4 +1,4 @@
-{ ... }:
+_:
 
 {
   services.asusd.enable = true;
@@ -34,7 +34,7 @@
   '';
 
   # Fan curves for /etc/asusd/fan_curves.ron. The stock curves are far too lazy
-  # for a 7945HX + 4070: balanced capped the fans at 99/255 (~39%) and only
+  # for a 7845HX + 4070: balanced capped the fans at 99/255 (~39%) and only
   # started ramping at 47 C, so the chassis soaked heat and the CPU throttled
   # long before the fans did anything useful.
   #
