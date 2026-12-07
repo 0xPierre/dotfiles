@@ -134,6 +134,11 @@ in
       };
     };
 
+    # TEMPORARY: the upstream unit sets Before=graphical-session.target, but
+    # hyprland-session.target BindsTo (so is ordered after) graphical-session,
+    # which makes an ordering cycle and systemd drops noctalia at login.
+    systemd.user.services.noctalia.Unit.Before = lib.mkForce [ ];
+
     # Same three captures as the Print binds (../binds.nix), reachable from the
     # app launcher. The short sleep lets the launcher window disappear first,
     # otherwise it ends up in the frame Noctalia freezes.
