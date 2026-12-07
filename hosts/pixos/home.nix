@@ -18,7 +18,9 @@ let
   panel = "BOE NE173QHM-NZ2 Unknown";
 in
 {
-  imports = with roles; base ++ desktop ++ browsers ++ dev ++ ide ++ ai ++ office ++ media ++ network;
+  imports =
+    with roles;
+    base ++ desktop ++ browsers ++ dev ++ ide ++ ai ++ office ++ media ++ network ++ gaming;
 
   desktop.gnome.enable = true;
   desktop.hyprland.enable = true;

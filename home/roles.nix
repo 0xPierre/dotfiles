@@ -41,4 +41,7 @@
 
   # Network and pentest tools, Exegol
   network = [ ./programs/network ];
+
+  # Heroic (Epic/GOG), BetterCrewLink
+  gaming = [ ./programs/gaming ];
 }
