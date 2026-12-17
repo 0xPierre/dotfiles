@@ -1,5 +1,5 @@
 {
-  description = "Pix's Fleet";
+  description = "PixOS: NixOS and home-manager configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
