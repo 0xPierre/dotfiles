@@ -34,7 +34,8 @@ Temporary workarounds are tracked in [docs/todo.md](docs/todo.md).
 
 - [fufexan/dotfiles](https://github.com/fufexan/dotfiles): layout and parts of the configuration.
 - [securix](https://github.com/cloud-gouv/securix): kernel hardening parameters.
+- Wallpaper: [photo by Geranimo](https://unsplash.com/photos/brown-squirrel-on-black-background-bKhETeDV1WM) on Unsplash, under the [Unsplash License](https://unsplash.com/license).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except `assets/images/wallpaper.jpg` (Unsplash License, see Credits).
