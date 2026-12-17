@@ -2,8 +2,10 @@
 
 My NixOS and home-manager configuration, managed as a flake.
 
+![Hyprland with Noctalia, fastfetch and pi on a local Qwen model](assets/screenshots/desktop.webp)
+
 > [!NOTE]
-> Personal setup: use it as a reference rather than installing it as-is.
+> Built for my own machines, but you're welcome to browse, copy modules or take ideas for your own config.
 
 ## Structure
 
