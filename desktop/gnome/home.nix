@@ -1,0 +1,71 @@
+# Per-user GNOME settings (dconf + shell extensions).
+#
+# To find a key: run `dconf watch /`, change the setting in the GUI, copy the
+# path/value here. `nix run nixpkgs#dconf2nix` converts a whole `dconf dump /`.
+{
+  config,
+  lib,
+  pkgs,
+  theme,
+  ...
+}:
+
+{
+  config = lib.mkIf config.desktop.gnome.enable {
+    programs.gnome-shell = {
+      enable = true;
+      extensions = with pkgs.gnomeExtensions; [
+        { package = appindicator; }
+        { package = dash-to-dock; }
+      ];
+    };
+
+    dconf.settings = {
+      "org/gnome/shell" = {
+        favorite-apps = [
+          "zen.desktop"
+        ];
+      };
+      "org/gnome/desktop/background" = {
+        picture-uri = "file://${theme.wallpaper}";
+        picture-uri-dark = "file://${theme.wallpaper}";
+        picture-options = "zoom";
+      };
+
+      # color-scheme, cursor and themes are set by desktop/gtk.nix
+      "org/gnome/desktop/interface" = {
+        monospace-font-name = "${theme.font} 11";
+      };
+
+      "org/gnome/desktop/wm/preferences" = {
+        button-layout = "appmenu:minimize,maximize,close";
+      };
+
+      "org/gnome/mutter" = {
+        edge-tiling = true;
+        dynamic-workspaces = true;
+      };
+
+      "org/gnome/shell/extensions/dash-to-dock" = {
+        dock-position = "BOTTOM";
+        intellihide = true;
+        dock-fixed = false;
+        dash-max-icon-size = 48;
+        extend-height = false;
+        show-trash = false;
+        click-action = "focus-minimize-or-previews";
+        show-mounts = false;
+      };
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal" = {
+        name = "Terminal";
+        command = "kgx";
+        binding = "<Super>Return";
+      };
+      "org/gnome/settings-daemon/plugins/media-keys" = {
+        custom-keybindings = [
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal/"
+        ];
+      };
+    };
+  };
+}

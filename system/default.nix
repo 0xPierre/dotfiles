@@ -10,9 +10,9 @@ let
   ];
 
   # Graphical machine. The desktop itself is picked in the host's home.nix
-  # (desktop.gnome.enable / desktop.hyprland.enable), see modules/desktop.
+  # (desktop.gnome.enable / desktop.hyprland.enable), see desktop/.
   desktop = base ++ [
-    ../modules/desktop
+    ../desktop
     ./hardware/fwupd.nix
     ./services/pipewire.nix
   ];

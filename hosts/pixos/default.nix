@@ -7,11 +7,11 @@ in
     system.laptop
     ++ system.virtualisation
     ++ [
-      ./hardware-rog.nix
+      ./hardware-configuration.nix
       ./quirks.nix
-      ../../modules/hardware/nvidia.nix
-      ../../modules/hardware/asus-rog.nix
-      ../../modules/hardware/sdr.nix
+      ../../system/hardware/nvidia.nix
+      ../../system/hardware/asus-rog.nix
+      ../../system/hardware/sdr.nix
     ];
 
   # * GPU

@@ -61,12 +61,13 @@
       args = {
         inherit self inputs;
         user = "pi";
-        palette = import ./modules/palette.nix;
-        tailnet = import ./modules/tailnet.nix;
+        theme = import ./lib/theme.nix;
+        tailnet = import ./lib/tailnet.nix;
+        litellm = import ./lib/litellm.nix;
       };
 
       # A machine is hosts/<name>/default.nix (NixOS) + hosts/<name>/home.nix
-      # (home-manager), each picking roles from system/default.nix and home/roles.nix.
+      # (home-manager), each picking roles from system/default.nix and home/default.nix.
       mkHost =
         name:
         nixpkgs.lib.nixosSystem {
@@ -76,6 +77,7 @@
             home-manager.nixosModules.home-manager
             {
               networking.hostName = name;
+              nixpkgs.overlays = [ self.overlays.default ];
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
@@ -107,6 +109,9 @@
           '';
 
       devShells.${system} = import ./devshells { inherit pkgs; };
+
+      packages.${system} = import ./pkgs { inherit pkgs; };
+      overlays.default = final: _prev: import ./pkgs { pkgs = final; };
 
       nixosConfigurations = {
         pixos = mkHost "pixos";

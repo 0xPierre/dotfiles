@@ -9,9 +9,11 @@ My NixOS and home-manager configuration, managed as a flake.
 
 ```
 hosts/<name>/   # one machine: hardware, quirks, picked roles
-system/         # NixOS modules and roles
-home/           # home-manager modules and roles
-modules/        # option modules and shared data
+system/         # NixOS modules and roles, opt-in hardware in system/hardware
+home/           # home-manager roles, one folder each (listed in home/default.nix)
+desktop/        # GNOME and Hyprland, NixOS + home-manager sides (desktop.*.enable)
+pkgs/           # packages not in nixpkgs, added to pkgs by an overlay
+lib/            # plain data shared with every module: theme, tailnet, litellm
 devshells/      # dev environments
 docs/           # notes
 ```
@@ -22,7 +24,7 @@ docs/           # notes
 sudo nixos-rebuild switch --flake .#pixos
 ```
 
-To add a machine, create `hosts/<name>/` (`hardware.nix`, `default.nix`, `home.nix`) and add `<name> = mkHost "<name>";` to `flake.nix`.
+To add a machine, create `hosts/<name>/` (`hardware-configuration.nix` from `nixos-generate-config --show-hardware-config`, `default.nix`, `home.nix`) and add `<name> = mkHost "<name>";` to `flake.nix`.
 
 ## TODO
 

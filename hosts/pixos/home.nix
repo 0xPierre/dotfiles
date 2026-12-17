@@ -2,7 +2,7 @@
 { pkgs, ... }:
 
 let
-  roles = import ../../home/roles.nix;
+  roles = import ../../home;
 
   # Allow to use signal even when changing desktop env
   signal-desktop = pkgs.symlinkJoin {
